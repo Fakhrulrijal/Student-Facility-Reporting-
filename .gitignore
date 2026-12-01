@@ -2,23 +2,29 @@
 *.class
 *.log
 *.pyc
+__pycache__/
 *.swp
 .DS_Store
 Thumbs.db
 ~$*
 
-# Flutter / Dart
+# Flutter / Dart (di dalam frontend/)
 .dart_tool/
+**/.dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+**/.flutter-plugins-dependencies
 .packages
 build/
+**/build/
 *.apk
 *.aab
 
 # Android
 .gradle/
+**/.gradle/
 local.properties
+**/local.properties
 **/android/**/gradle-wrapper.jar
 
 # iOS
@@ -43,7 +49,6 @@ GoogleService-Info.plist
 .vscode/
 *.iml
 
-
-# Uploads
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Database Uploads (foto bukti kerusakan baru dari user)
+database/uploads/*
+!database/uploads/.gitkeep

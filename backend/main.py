@@ -1,10 +1,18 @@
+import sys
+from pathlib import Path
+
+# Pastikan root repository selalu ada di sys.path agar package api, database, ai, dan backend terbaca
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
-from app.core.config import UPLOAD_DIR
-from app.routers import auth, facilities, reports, admin, analytics, priorities
+from backend.core.config import UPLOAD_DIR
+from api.routers import auth, facilities, reports, admin, analytics, priorities
 
 app = FastAPI(
     title="Aplikasi Pelaporan Fasilitas Kampus - REST API",
