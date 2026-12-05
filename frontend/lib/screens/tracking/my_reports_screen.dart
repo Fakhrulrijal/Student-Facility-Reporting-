@@ -4,6 +4,7 @@ import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/report_provider.dart';
 import '../../providers/settings_provider.dart';
+import '../../widgets/report_photo_viewer.dart';
 import '../../widgets/status_badge.dart';
 import '../report/create_report_screen.dart';
 import 'report_detail_screen.dart';
@@ -212,18 +213,9 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                               child: Row(
                                 children: [
                                   // Thumbnail Foto
-                                  Container(
-                                    width: 60,
-                                    height: 60,
-                                    decoration: BoxDecoration(
-                                      color: context.subtleBg,
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: Icon(
-                                      Icons.photo_outlined,
-                                      color: context.primaryCol,
-                                      size: 26,
-                                    ),
+                                  ReportPhotoThumbnail(
+                                    fotoUrl: item.fotoUrl,
+                                    size: 60,
                                   ),
                                   const SizedBox(width: 14),
 

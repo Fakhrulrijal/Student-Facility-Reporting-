@@ -99,15 +99,28 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
             // Preview Thumbnail Foto (Slide 11)
             Row(
               children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: context.subtleBg,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: context.borderCol),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: context.subtleBg,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: context.borderCol),
+                    ),
+                    child: reportProv.photoBytes != null
+                        ? Image.memory(
+                            reportProv.photoBytes!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Icon(
+                              Icons.broken_image,
+                              size: 36,
+                              color: context.textSecondary,
+                            ),
+                          )
+                        : Icon(Icons.broken_image, size: 36, color: context.textSecondary),
                   ),
-                  child: Icon(Icons.broken_image, size: 36, color: context.textSecondary),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

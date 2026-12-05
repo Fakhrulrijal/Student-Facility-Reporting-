@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_theme.dart';
 import '../../providers/admin_provider.dart';
+import '../../widgets/report_photo_viewer.dart';
 import '../../widgets/status_badge.dart';
 import 'admin_report_detail_screen.dart';
 
@@ -237,14 +238,9 @@ class _AdminManageReportsScreenState extends State<AdminManageReportsScreen> {
                               child: Row(
                                 children: [
                                   // Thumbnail
-                                  Container(
-                                    width: 56,
-                                    height: 56,
-                                    decoration: BoxDecoration(
-                                      color: context.subtleBg,
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: Icon(Icons.photo_outlined, color: context.primaryCol, size: 24),
+                                  ReportPhotoThumbnail(
+                                    fotoUrl: item.fotoUrl,
+                                    size: 56,
                                   ),
                                   const SizedBox(width: 14),
 

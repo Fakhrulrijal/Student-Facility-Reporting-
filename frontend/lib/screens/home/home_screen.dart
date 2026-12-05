@@ -4,6 +4,7 @@ import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/report_provider.dart';
 import '../../providers/settings_provider.dart';
+import '../../widgets/report_photo_viewer.dart';
 import '../../widgets/user_avatar.dart';
 import '../auth/login_screen.dart';
 import '../report/create_report_screen.dart';
@@ -241,15 +242,21 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Container(
-                      width: 54,
-                      height: 54,
-                      color: context.softPrimaryBg,
-                      child: Icon(Icons.chair_outlined, color: context.primaryCol),
-                    ),
-                  ),
+                  reportProv.lastSubmittedReport != null
+                      ? ReportPhotoThumbnail(
+                          fotoUrl: reportProv.lastSubmittedReport!.fotoUrl,
+                          size: 54,
+                          fallbackIcon: Icons.chair_outlined,
+                        )
+                      : ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Container(
+                            width: 54,
+                            height: 54,
+                            color: context.softPrimaryBg,
+                            child: Icon(Icons.chair_outlined, color: context.primaryCol),
+                          ),
+                        ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../core/app_theme.dart';
 import '../../models/report_model.dart';
 import '../../providers/report_provider.dart';
+import '../../widgets/report_photo_viewer.dart';
 import '../../widgets/status_badge.dart';
 import '../../widgets/vertical_timeline_widget.dart';
 
@@ -68,31 +69,11 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Foto Bukti Kerusakan Banner (Slide 16)
-              Container(
-                height: 190,
-                decoration: BoxDecoration(
-                  color: context.subtleBg,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: context.borderCol),
-                ),
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.photo_library_outlined, size: 48, color: context.textSecondary),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Foto Kerusakan: ${r.kategori}',
-                        style: TextStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
-                      ),
-                      Text(
-                        r.fotoUrl,
-                        style: TextStyle(fontSize: 11, color: context.textSecondary),
-                      ),
-                    ],
-                  ),
-                ),
+              // Foto Bukti Kerusakan (klik untuk lihat keseluruhan foto)
+              ReportPhotoBanner(
+                fotoUrl: r.fotoUrl,
+                kategori: r.kategori,
+                subtitle: '${r.nomorTiket} · ${r.lokasi}',
               ),
               const SizedBox(height: 20),
 

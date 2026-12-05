@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_theme.dart';
 import '../../models/report_model.dart';
+import '../../widgets/report_photo_viewer.dart';
 import 'admin_action_plan_screen.dart';
 import 'admin_reject_report_screen.dart';
 
@@ -40,31 +41,11 @@ class AdminReportDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Foto Bukti Kerusakan Banner (Slide 20 Mockup)
-            Container(
-              height: 190,
-              decoration: BoxDecoration(
-                color: context.subtleBg,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: context.borderCol),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.photo_library_outlined, size: 48, color: context.textSecondary),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Foto Kerusakan: ${report.kategori}',
-                      style: TextStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
-                    ),
-                    Text(
-                      report.nomorTiket,
-                      style: TextStyle(fontSize: 12, color: context.textSecondary),
-                    ),
-                  ],
-                ),
-              ),
+            // Foto Bukti Kerusakan (klik untuk lihat keseluruhan foto)
+            ReportPhotoBanner(
+              fotoUrl: report.fotoUrl,
+              kategori: report.kategori,
+              subtitle: '${report.nomorTiket} · ${report.lokasi}',
             ),
             const SizedBox(height: 20),
 
