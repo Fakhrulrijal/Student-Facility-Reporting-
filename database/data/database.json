@@ -161,7 +161,7 @@
       "fakultas": "Ilmu Komputer",
       "prodi": "Teknik Informatika",
       "telepon": "081234567890",
-      "foto_profil": "",
+      "foto_profil": "/uploads/avatar_USR-001_20ae4257.jpeg",
       "status_aktif": true,
       "created_at": "2026-11-05T17:10:37.216808+00:00"
     },
@@ -1276,7 +1276,7 @@
       "tingkat_keparahan": "Sedang",
       "deskripsi": "Sandaran kursi patah saat d",
       "foto_url": "/uploads/82cdde0ea533466e8f0700848dcd6f73.jpg",
-      "status": "Diajukan",
+      "status": "Diproses",
       "created_at": "2026-11-24T04:40:44.549551+00:00",
       "skor_urgensi": 69,
       "kategori_prioritas": "Sedang",
@@ -1907,6 +1907,14 @@
       "catatan": "Sandaran akan diperbaiki teknisi pada hari Senin.",
       "updated_by": "Administrator Fasilitas",
       "timestamp": "2026-11-24T04:44:41.680604+00:00"
+    },
+    {
+      "id_status": "STS-0079",
+      "id_laporan": "LAP-F82AA889",
+      "status": "Diproses",
+      "catatan": "Sandaran akan diperbaiki teknisi pada hari Senin.",
+      "updated_by": "Administrator Fasilitas",
+      "timestamp": "2026-12-05T21:17:28.647868+00:00"
     }
   ],
   "TINDAKAN_PENANGANAN": [
@@ -2065,6 +2073,18 @@
       "diproses_oleh": "USR-002",
       "nama_admin": "Administrator Fasilitas",
       "timestamp": "2026-11-24T04:44:41.680604+00:00"
+    },
+    {
+      "id_tindakan": "TDK-0014",
+      "id_laporan": "LAP-F82AA889",
+      "nomor_tiket": "#TK-0062",
+      "status_akhir": "Diproses",
+      "aksi_teknis": "Perbaiki",
+      "alasan_penolakan": null,
+      "catatan_admin": "Sandaran akan diperbaiki teknisi pada hari Senin.",
+      "diproses_oleh": "USR-002",
+      "nama_admin": "Administrator Fasilitas",
+      "timestamp": "2026-12-05T21:17:28.647868+00:00"
     }
   ],
   "ANALISIS_AI": [
@@ -2732,6 +2752,26 @@
       "total_rendah": 0,
       "top_urgent_ticket": "#TK-0058",
       "created_at": "2026-12-01T11:18:50.778115+00:00"
+    },
+    {
+      "id_analisis": "ANL-PRIO-FE978418",
+      "jenis": "PRIORITAS_SKOR",
+      "total_tiket_dievaluasi": 51,
+      "total_tinggi": 7,
+      "total_sedang": 44,
+      "total_rendah": 0,
+      "top_urgent_ticket": "#TK-0058",
+      "created_at": "2026-12-05T21:17:16.445778+00:00"
+    },
+    {
+      "id_analisis": "ANL-PRIO-07E3A347",
+      "jenis": "PRIORITAS_SKOR",
+      "total_tiket_dievaluasi": 51,
+      "total_tinggi": 7,
+      "total_sedang": 44,
+      "total_rendah": 0,
+      "top_urgent_ticket": "#TK-0058",
+      "created_at": "2026-12-05T21:17:31.829082+00:00"
     }
   ]
 }

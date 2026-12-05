@@ -68,30 +68,30 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
               const Text('Aset Fasilitas:', style: TextStyle(color: Colors.grey, fontSize: 12)),
               Text(
                 '${fas?.namaFasilitas ?? "Kursi"} (${fas?.kodeQr ?? "KR-A002-07"})',
-                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: context.textPrimary),
               ),
               const SizedBox(height: 12),
               const Text('Lokasi Gedung:', style: TextStyle(color: Colors.grey, fontSize: 12)),
               Text(
                 fas?.lokasiGedung ?? 'Ruang A002 – Gedung A',
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1E293B)),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: context.textPrimary),
               ),
               const SizedBox(height: 12),
               const Text('Kategori:', style: TextStyle(color: Colors.grey, fontSize: 12)),
               Text(
                 fas?.kategori ?? 'Kursi',
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1E293B)),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: context.textPrimary),
               ),
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: context.subtleBg,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
+                child: Text(
                   'Lokasi dan kategori akan terisi otomatis pada formulir laporan.',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF475569)),
+                  style: TextStyle(fontSize: 12, color: context.textSecondary),
                 ),
               ),
               const SizedBox(height: 20),

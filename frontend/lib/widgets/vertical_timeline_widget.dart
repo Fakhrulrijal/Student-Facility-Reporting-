@@ -44,7 +44,7 @@ class VerticalTimelineWidget extends StatelessWidget {
                           ? const Color(0xFF1E3A8A)
                           : stage.isCurrent
                               ? const Color(0xFF3B82F6)
-                              : const Color(0xFFE2E8F0),
+                              : context.borderCol,
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: stage.isCurrent ? const Color(0xFF93C5FD) : Colors.transparent,
@@ -78,7 +78,9 @@ class VerticalTimelineWidget extends StatelessWidget {
                       child: Container(
                         width: 2.5,
                         margin: const EdgeInsets.symmetric(vertical: 4),
-                        color: stage.isCompleted ? const Color(0xFF1E3A8A) : const Color(0xFFE2E8F0),
+                        color: stage.isCompleted
+                            ? (context.isDark ? const Color(0xFF3B82F6) : const Color(0xFF1E3A8A))
+                            : context.borderCol,
                       ),
                     ),
                 ],
@@ -150,10 +152,10 @@ class VerticalTimelineWidget extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   stage.catatan!,
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF334155),
-                                    height: 1.3,
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    color: context.textPrimary,
+                                    height: 1.35,
                                   ),
                                 ),
                               ),
