@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme.dart';
 import '../../models/report_model.dart';
 import 'admin_action_plan_screen.dart';
 import 'admin_reject_report_screen.dart';
@@ -26,14 +27,12 @@ class AdminReportDetailScreen extends StatelessWidget {
     final nim = report.nomorIndukPelapor ?? '12345678';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Detail Laporan',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: context.textPrimary),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -45,23 +44,23 @@ class AdminReportDetailScreen extends StatelessWidget {
             Container(
               height: 190,
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.subtleBg,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: context.borderCol),
               ),
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.photo_library_outlined, size: 48, color: Colors.grey.shade400),
+                    Icon(Icons.photo_library_outlined, size: 48, color: context.textSecondary),
                     const SizedBox(height: 8),
                     Text(
                       'Foto Kerusakan: ${report.kategori}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF475569)),
+                      style: TextStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                     ),
                     Text(
                       report.nomorTiket,
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                      style: TextStyle(fontSize: 12, color: context.textSecondary),
                     ),
                   ],
                 ),
@@ -72,10 +71,10 @@ class AdminReportDetailScreen extends StatelessWidget {
             // Judul & Pelapor (Slide 20 Mockup)
             Text(
               '${report.kategori} rusak – ${report.lokasi}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
+                color: context.textPrimary,
               ),
             ),
             const SizedBox(height: 4),
@@ -83,7 +82,7 @@ class AdminReportDetailScreen extends StatelessWidget {
               'Pelapor: $pelapor ($nim) · ${_formatDate(report.createdAt)}',
               style: TextStyle(
                 fontSize: 13,
-                color: Colors.grey.shade600,
+                color: context.textSecondary,
               ),
             ),
             const SizedBox(height: 16),
@@ -92,37 +91,37 @@ class AdminReportDetailScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: context.surfaceBg,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: context.borderCol),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'DATA LAPORAN',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF64748B)),
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: context.textSecondary),
                   ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Text('Kategori:', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                      Text('Kategori:', style: TextStyle(color: context.textSecondary, fontSize: 13)),
                       const SizedBox(width: 8),
                       Text(
                         report.kategori,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1E293B)),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimary),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Text('Lokasi:', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                      Text('Lokasi:', style: TextStyle(color: context.textSecondary, fontSize: 13)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           report.lokasi,
-                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFF1E293B)),
+                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: context.textPrimary),
                         ),
                       ),
                     ],
@@ -130,32 +129,36 @@ class AdminReportDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Text('Keparahan:', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                      Text('Keparahan:', style: TextStyle(color: context.textSecondary, fontSize: 13)),
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFEF3C7),
+                          color: context.isDark ? const Color(0xFFB45309).withValues(alpha: 0.3) : const Color(0xFFFEF3C7),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           report.tingkatKeparahan,
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFFB45309)),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: context.isDark ? const Color(0xFFFCD34D) : const Color(0xFFB45309),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Text(
                         '(Dipilih oleh pelapor)',
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        style: TextStyle(fontSize: 11, color: context.textSecondary),
                       ),
                     ],
                   ),
                   const Divider(height: 24),
-                  const Text('Deskripsi:', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                  Text('Deskripsi:', style: TextStyle(color: context.textSecondary, fontSize: 13)),
                   const SizedBox(height: 4),
                   Text(
                     report.deskripsi,
-                    style: const TextStyle(fontSize: 14, color: Color(0xFF334155), height: 1.4),
+                    style: TextStyle(fontSize: 14, color: context.textPrimary, height: 1.4),
                   ),
                 ],
               ),
@@ -166,18 +169,18 @@ class AdminReportDetailScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: context.softPrimaryBg,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFBFDBFE)),
+                border: Border.all(color: context.primaryCol.withValues(alpha: 0.3)),
               ),
               child: Column(
                 children: [
-                  const Text(
+                  Text(
                     'Laporan layak diproses?',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E3A8A),
+                      color: context.primaryCol,
                     ),
                   ),
                   const SizedBox(height: 16),

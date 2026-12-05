@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/custom_text_field.dart';
 import '../../widgets/error_dialog.dart';
@@ -165,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final auth = context.watch<AuthProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -178,10 +179,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 Align(
                   alignment: Alignment.topRight,
                   child: ActionChip(
-                    avatar: const Icon(Icons.wifi, size: 14, color: Color(0xFF1E3A8A)),
+                    avatar: Icon(Icons.wifi, size: 14, color: context.primaryCol),
                     label: Text(
                       'Server: ${ApiService.customHost}',
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF1E3A8A)),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: context.primaryCol),
                     ),
                     onPressed: _showServerConfigDialog,
                   ),
@@ -194,24 +195,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1E3A8A).withOpacity(0.1),
+                      color: context.primaryCol.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.account_balance_rounded,
                       size: 40,
-                      color: Color(0xFF1E3A8A),
+                      color: context.primaryCol,
                     ),
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Text(
+                Text(
                   'Selamat Datang',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1A202C),
+                    color: context.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -220,7 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 15,
-                    color: Colors.grey.shade600,
+                    color: context.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -232,19 +233,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.all(12),
                     margin: const EdgeInsets.only(bottom: 20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF5F5),
+                      color: context.isDark ? Colors.red.withValues(alpha: 0.14) : const Color(0xFFFFF5F5),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: Colors.red.shade300),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.error_outline, color: Colors.red.shade700, size: 20),
+                        Icon(Icons.error_outline, color: Colors.red.shade400, size: 20),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             _globalError!,
                             style: TextStyle(
-                              color: Colors.red.shade800,
+                              color: context.isDark ? Colors.red.shade200 : Colors.red.shade800,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
@@ -262,7 +263,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   hint: 'Masukkan NIM (contoh: 12345678)',
                   keyboardType: TextInputType.number,
                   errorText: _nimError,
-                  prefixIcon: const Icon(Icons.badge_outlined, color: Color(0xFF1E3A8A)),
+                  prefixIcon: Icon(Icons.badge_outlined, color: context.primaryCol),
                 ),
                 const SizedBox(height: 18),
 
@@ -273,11 +274,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   hint: 'Masukkan password Anda',
                   obscureText: _obscurePassword,
                   errorText: _passwordError,
-                  prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xFF1E3A8A)),
+                  prefixIcon: Icon(Icons.lock_outline_rounded, color: context.primaryCol),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                      color: Colors.grey.shade600,
+                      color: context.textSecondary,
                     ),
                     onPressed: () {
                       setState(() {
@@ -324,19 +325,24 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     Text(
                       'Belum punya akun? ',
-                      style: TextStyle(color: Colors.grey.shade700, fontSize: 14),
+                      style: TextStyle(color: context.textSecondary, fontSize: 14),
                     ),
-                    GestureDetector(
-                      onTap: () {
+                    TextButton(
+                      onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (_) => const RegisterScreen()),
                         );
                       },
-                      child: const Text(
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: Text(
                         'Daftar',
                         style: TextStyle(
-                          color: Color(0xFF1E3A8A),
+                          color: context.primaryCol,
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
                         ),
@@ -350,19 +356,19 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: context.subtleBg,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFCBD5E1)),
+                    border: Border.all(color: context.borderCol),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         '⚡ SIMULASI & PENGUJIAN SKENARIO:',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF475569),
+                          color: context.textSecondary,
                           letterSpacing: 0.5,
                         ),
                       ),

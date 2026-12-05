@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../models/report_model.dart';
 import '../../providers/report_provider.dart';
 import '../../widgets/status_badge.dart';
@@ -43,11 +44,9 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     final r = widget.report;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
         title: const Text('Detail Laporan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
         actions: [
           IconButton(
@@ -73,23 +72,23 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
               Container(
                 height: 190,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: context.subtleBg,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: context.borderCol),
                 ),
                 child: Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.photo_library_outlined, size: 48, color: Colors.grey.shade400),
+                      Icon(Icons.photo_library_outlined, size: 48, color: context.textSecondary),
                       const SizedBox(height: 8),
                       Text(
                         'Foto Kerusakan: ${r.kategori}',
-                        style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF475569)),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: context.textPrimary),
                       ),
                       Text(
                         r.fotoUrl,
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        style: TextStyle(fontSize: 11, color: context.textSecondary),
                       ),
                     ],
                   ),
@@ -108,10 +107,10 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                       children: [
                         Text(
                           '${r.kategori} rusak – ${r.lokasi}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: context.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -119,7 +118,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                           'Dilaporkan ${_formatDate(r.createdAt)} · Tiket ${r.nomorTiket}',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey.shade600,
+                            color: context.textSecondary,
                           ),
                         ),
                       ],
@@ -134,9 +133,9 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: context.surfaceBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: context.borderCol),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,12 +145,16 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFEF3C7),
+                            color: context.isDark ? const Color(0xFFB45309).withValues(alpha: 0.3) : const Color(0xFFFEF3C7),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             'Keparahan: ${r.tingkatKeparahan}',
-                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFFB45309)),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: context.isDark ? const Color(0xFFFCD34D) : const Color(0xFFB45309),
+                            ),
                           ),
                         ),
                         if (r.kodeQr != null) ...[
@@ -159,12 +162,12 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE0E7FF),
+                              color: context.softPrimaryBg,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               'QR: ${r.kodeQr}',
-                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF3730A3)),
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: context.primaryCol),
                             ),
                           ),
                         ],
@@ -173,7 +176,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                     const SizedBox(height: 8),
                     Text(
                       r.deskripsi,
-                      style: const TextStyle(fontSize: 13, color: Color(0xFF334155), height: 1.4),
+                      style: TextStyle(fontSize: 13, color: context.textPrimary, height: 1.4),
                     ),
                   ],
                 ),
@@ -181,12 +184,12 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
               const SizedBox(height: 28),
 
               // Bagian Timeline Status Vertikal (Slide 16 Mockup)
-              const Text(
+              Text(
                 'Timeline Status',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: context.textPrimary,
                 ),
               ),
               const SizedBox(height: 16),
@@ -204,12 +207,12 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: context.subtleBg,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Riwayat status tiket belum tersedia atau sedang sinkronisasi.',
-                    style: TextStyle(color: Colors.grey),
+                    style: TextStyle(color: context.textSecondary),
                   ),
                 ),
               ],

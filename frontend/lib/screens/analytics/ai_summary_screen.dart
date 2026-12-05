@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/analytics_provider.dart';
 
 class AiSummaryScreen extends StatefulWidget {
@@ -19,13 +20,12 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
     final aiProv = context.watch<AnalyticsProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.pageBg,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Rangkuman AI',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: context.textPrimary),
         ),
-        backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
       ),
@@ -54,14 +54,14 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
             child: const CircularProgressIndicator(color: Color(0xFF7C3AED)),
           ),
           const SizedBox(height: 20),
-          const Text(
+          Text(
             'Google Gemini AI sedang menganalisis...',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF1E293B)),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: context.textPrimary),
           ),
           const SizedBox(height: 6),
           Text(
             'Mengekstrak pola kerusakan dominan dan tren per gedung',
-            style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+            style: TextStyle(fontSize: 13, color: context.textSecondary),
           ),
         ],
       ),
@@ -75,14 +75,14 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'Atur filter laporan yang ingin dirangkum.',
-            style: TextStyle(fontSize: 14, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
+            style: TextStyle(fontSize: 14, color: context.textSecondary, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 24),
 
           // Dropdown Periode (Slide 24 Mockup)
-          const Text('Periode', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1E293B))),
+          Text('Periode', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimary)),
           const SizedBox(height: 8),
           _buildDropdownContainer(
             value: aiProv.selectedPeriode,
@@ -92,7 +92,7 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
           const SizedBox(height: 20),
 
           // Dropdown Gedung (Slide 24 Mockup)
-          const Text('Gedung', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1E293B))),
+          Text('Gedung', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimary)),
           const SizedBox(height: 8),
           _buildDropdownContainer(
             value: aiProv.selectedGedung,
@@ -102,7 +102,7 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
           const SizedBox(height: 20),
 
           // Dropdown Kategori (Slide 24 Mockup)
-          const Text('Kategori', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1E293B))),
+          Text('Kategori', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimary)),
           const SizedBox(height: 8),
           _buildDropdownContainer(
             value: aiProv.selectedKategori,
@@ -154,18 +154,18 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: context.subtleBg,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.filter_alt_outlined, size: 16, color: Color(0xFF64748B)),
+                Icon(Icons.filter_alt_outlined, size: 16, color: context.textSecondary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     res.filterLabel,
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Color(0xFF334155)),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: context.textPrimary),
                   ),
                 ),
               ],
@@ -177,12 +177,12 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.surfaceBg,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: context.borderCol),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.03),
+                  color: Colors.black.withValues(alpha: 0.04),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -196,18 +196,18 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF7C3AED).withOpacity(0.1),
+                        color: const Color(0xFF7C3AED).withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(Icons.auto_awesome, color: Color(0xFF7C3AED), size: 20),
                     ),
                     const SizedBox(width: 10),
-                    const Text(
+                    Text(
                       'Rangkuman Eksekutif',
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: context.textPrimary,
                       ),
                     ),
                   ],
@@ -234,9 +234,9 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
                         Expanded(
                           child: Text(
                             bullet,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
-                              color: Color(0xFF334155),
+                              color: context.textPrimary,
                               height: 1.4,
                               fontWeight: FontWeight.w500,
                             ),
@@ -253,9 +253,11 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF5FF),
+                    color: context.isDark ? const Color(0xFF7C3AED).withValues(alpha: 0.18) : const Color(0xFFFAF5FF),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFE9D5FF)),
+                    border: Border.all(
+                      color: context.isDark ? const Color(0xFF7C3AED).withValues(alpha: 0.4) : const Color(0xFFE9D5FF),
+                    ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,10 +267,10 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
                       Expanded(
                         child: Text(
                           'Rekomendasi: ${res.rekomendasi}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF6B21A8),
+                            color: context.isDark ? const Color(0xFFD8B4FE) : const Color(0xFF6B21A8),
                             height: 1.4,
                           ),
                         ),
@@ -287,8 +289,8 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
             child: OutlinedButton(
               onPressed: () => aiProv.resetFilter(),
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF1E3A8A),
-                side: const BorderSide(color: Color(0xFFCBD5E1)),
+                foregroundColor: context.primaryCol,
+                side: BorderSide(color: context.borderCol),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               child: const Text('Atur Ulang Filter', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
@@ -311,25 +313,25 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: context.softPrimaryBg,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.help_outline_rounded, size: 44, color: Color(0xFF1E3A8A)),
+              child: Icon(Icons.help_outline_rounded, size: 44, color: context.primaryCol),
             ),
             const SizedBox(height: 20),
-            const Text(
+            Text(
               'Data Tidak Ditemukan',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
+                color: context.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               'Tidak ada laporan yang sesuai dengan filter yang dipilih.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Colors.grey.shade600, height: 1.4),
+              style: TextStyle(fontSize: 14, color: context.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 28),
             SizedBox(
@@ -358,18 +360,19 @@ class _AiSummaryScreenState extends State<AiSummaryScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.surfaceBg,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFCBD5E1)),
+        border: Border.all(color: context.borderCol),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value,
           isExpanded: true,
+          dropdownColor: context.surfaceBg,
           items: items.map((e) {
             return DropdownMenuItem<String>(
               value: e,
-              child: Text(e, style: const TextStyle(fontSize: 14, color: Color(0xFF1E293B))),
+              child: Text(e, style: TextStyle(fontSize: 14, color: context.textPrimary)),
             );
           }).toList(),
           onChanged: onChanged,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/admin_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../auth/login_screen.dart';
@@ -58,17 +59,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     };
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.pageBg,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Dashboard Admin',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: context.textPrimary),
         ),
-        backgroundColor: Colors.white,
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF1E3A8A)),
+            icon: Icon(Icons.refresh_rounded, color: context.primaryCol),
             tooltip: 'Refresh Data',
             onPressed: () {
               adminProv.fetchSummary();
@@ -105,9 +105,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     child: _buildMetricCard(
                       value: diproses.toString(),
                       label: 'Diproses',
-                      bgColor: const Color(0xFFEFF6FF),
-                      textColor: const Color(0xFF1D4ED8),
-                      borderColor: const Color(0xFFBFDBFE),
+                      bgColor: context.isDark ? const Color(0xFF1E3A8A).withValues(alpha: 0.35) : const Color(0xFFEFF6FF),
+                      textColor: context.isDark ? const Color(0xFF93C5FD) : const Color(0xFF1D4ED8),
+                      borderColor: context.isDark ? const Color(0xFF3B82F6).withValues(alpha: 0.4) : const Color(0xFFBFDBFE),
                       onTap: () => _navigateToReports(context, tab: 'Diproses'),
                     ),
                   ),
@@ -116,9 +116,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     child: _buildMetricCard(
                       value: selesai.toString(),
                       label: 'Selesai',
-                      bgColor: const Color(0xFFF0FDF4),
-                      textColor: const Color(0xFF15803D),
-                      borderColor: const Color(0xFFBBF7D0),
+                      bgColor: context.isDark ? const Color(0xFF15803D).withValues(alpha: 0.28) : const Color(0xFFF0FDF4),
+                      textColor: context.isDark ? const Color(0xFF86EFAC) : const Color(0xFF15803D),
+                      borderColor: context.isDark ? const Color(0xFF22C55E).withValues(alpha: 0.4) : const Color(0xFFBBF7D0),
                       onTap: () => _navigateToReports(context, tab: 'Selesai'),
                     ),
                   ),
@@ -138,56 +138,59 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               const SizedBox(height: 24),
 
               // Breakdown Kategori Kerusakan (Slide 18 Mockup - Clickable Category Filter)
-              const Text(
+              Text(
                 'Kategori Kerusakan',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: context.textPrimary,
                 ),
               ),
               const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
+              Material(
+                color: context.surfaceBg,
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  side: BorderSide(color: context.borderCol),
                 ),
-                child: Column(
-                  children: [
-                    _buildCategoryRow(
-                      'Kursi',
-                      breakdown['Kursi'] ?? 12,
-                      Icons.chair_outlined,
-                      Colors.blue,
-                      () => _navigateToReports(context, tab: 'Semua', category: 'Kursi'),
-                    ),
-                    const Divider(height: 18),
-                    _buildCategoryRow(
-                      'Proyektor',
-                      breakdown['Proyektor'] ?? 7,
-                      Icons.videocam_outlined,
-                      Colors.purple,
-                      () => _navigateToReports(context, tab: 'Semua', category: 'Proyektor'),
-                    ),
-                    const Divider(height: 18),
-                    _buildCategoryRow(
-                      'Lampu / AC',
-                      breakdown['Lampu / AC'] ?? 6,
-                      Icons.lightbulb_outline,
-                      Colors.amber.shade800,
-                      () => _navigateToReports(context, tab: 'Semua', category: 'Lampu / AC'),
-                    ),
-                    const Divider(height: 18),
-                    _buildCategoryRow(
-                      'DLL',
-                      breakdown['DLL'] ?? 9,
-                      Icons.category_outlined,
-                      Colors.teal,
-                      () => _navigateToReports(context, tab: 'Semua', category: 'DLL'),
-                    ),
-                  ],
+                clipBehavior: Clip.antiAlias,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      _buildCategoryRow(
+                        'Kursi',
+                        breakdown['Kursi'] ?? 12,
+                        Icons.chair_outlined,
+                        Colors.blue,
+                        () => _navigateToReports(context, tab: 'Semua', category: 'Kursi'),
+                      ),
+                      const Divider(height: 18),
+                      _buildCategoryRow(
+                        'Proyektor',
+                        breakdown['Proyektor'] ?? 7,
+                        Icons.videocam_outlined,
+                        Colors.purple,
+                        () => _navigateToReports(context, tab: 'Semua', category: 'Proyektor'),
+                      ),
+                      const Divider(height: 18),
+                      _buildCategoryRow(
+                        'Lampu / AC',
+                        breakdown['Lampu / AC'] ?? 6,
+                        Icons.lightbulb_outline,
+                        Colors.amber.shade800,
+                        () => _navigateToReports(context, tab: 'Semua', category: 'Lampu / AC'),
+                      ),
+                      const Divider(height: 18),
+                      _buildCategoryRow(
+                        'DLL',
+                        breakdown['DLL'] ?? 9,
+                        Icons.category_outlined,
+                        Colors.teal,
+                        () => _navigateToReports(context, tab: 'Semua', category: 'DLL'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 28),
@@ -248,59 +251,44 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     required Color borderColor,
     VoidCallback? onTap,
   }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: borderColor),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 4,
-                offset: const Offset(0, 2),
-              ),
-            ],
+    return HoverTapBox(
+      onTap: onTap,
+      color: bgColor,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: borderColor),
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+              color: textColor,
+            ),
           ),
-          child: Column(
+          const SizedBox(height: 4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                value,
+                label,
                 style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: textColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: textColor.withValues(alpha: 0.9),
                 ),
               ),
-              const SizedBox(height: 4),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: textColor.withValues(alpha: 0.9),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 11,
-                    color: textColor.withValues(alpha: 0.7),
-                  ),
-                ],
+              const SizedBox(width: 4),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 11,
+                color: textColor.withValues(alpha: 0.7),
               ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
@@ -311,6 +299,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
+        hoverColor: context.hoverTint,
+        splashColor: context.splashTint,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
           child: Row(
@@ -318,7 +308,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
+                  color: color.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, color: color, size: 20),
@@ -327,17 +317,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Expanded(
                 child: Text(
                   name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1E293B),
+                    color: context.textPrimary,
                   ),
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: context.subtleBg,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -345,14 +335,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   children: [
                     Text(
                       count.toString(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF334155),
+                        color: context.textPrimary,
                       ),
                     ),
                     const SizedBox(width: 4),
-                    const Icon(Icons.chevron_right_rounded, size: 14, color: Color(0xFF94A3B8)),
+                    Icon(Icons.chevron_right_rounded, size: 14, color: context.textSecondary),
                   ],
                 ),
               ),
@@ -370,50 +360,43 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     required Color color,
     required VoidCallback onTap,
   }) {
-    return InkWell(
+    return HoverTapBox(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, color: color, size: 24),
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(12),
             ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
-                    ),
+            child: Icon(icon, color: color, size: 24),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: context.textPrimary,
                   ),
-                  const SizedBox(height: 3),
-                  Text(
-                    subtitle,
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  style: TextStyle(fontSize: 12, color: context.textSecondary),
+                ),
+              ],
             ),
-            const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: Colors.grey),
-          ],
-        ),
+          ),
+          Icon(Icons.arrow_forward_ios_rounded, size: 16, color: context.textSecondary),
+        ],
       ),
     );
   }

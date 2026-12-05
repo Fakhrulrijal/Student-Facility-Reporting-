@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme.dart';
 import 'admin_dashboard_screen.dart';
 import 'admin_manage_reports_screen.dart';
 import '../analytics/ai_summary_screen.dart';
@@ -44,13 +45,13 @@ class _AdminNavigationShellState extends State<AdminNavigationShell> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Colors.grey.shade200)),
+          color: context.surfaceBg,
+          border: Border(top: BorderSide(color: context.borderCol)),
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
-          backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xFF1E3A8A),
+          backgroundColor: context.surfaceBg,
+          selectedItemColor: context.primaryCol,
           unselectedItemColor: const Color(0xFF94A3B8),
           type: BottomNavigationBarType.fixed,
           selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),

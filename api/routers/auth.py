@@ -155,7 +155,6 @@ def update_my_profile(
     updated = db.update_user_profile(
         id_user=current_user["id_user"],
         nama=payload.nama,
-        telepon=payload.telepon,
         foto_profil=payload.foto_profil,
     )
     if not updated:

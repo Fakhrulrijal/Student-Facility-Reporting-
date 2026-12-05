@@ -158,7 +158,7 @@ class HelpScreen extends StatelessWidget {
               'What if a facility damage is urgent or hazardous?',
             ),
             settings.tr(
-              'Pilih tingkat keparahan "Berat" saat melapor agar AI Prioritas otomatis menaikkan skor urgensi ke kategori Tinggi (penanganan darurat 1x24 jam). Jika menyangkut korsleting listrik atau bahaya fisik langsung, segera hubungi nomor WhatsApp/Ext Darurat Sarpras di bawah.',
+              'Pilih tingkat keparahan "Berat" saat melapor agar AI Prioritas otomatis menaikkan skor urgensi ke kategori Tinggi (penanganan darurat 1x24 jam). Jika menyangkut korsleting listrik atau bahaya fisik langsung, segera hubungi Ekstensi Darurat Sarpras di bawah.',
               'Select "Severe" severity so the AI Priority Engine raises its urgency score to High (24-hour emergency SLA). For immediate electrical or safety hazards, contact Facility Helpdesk right away via the quick contact below.',
             ),
           ),
@@ -210,32 +210,22 @@ class HelpScreen extends StatelessWidget {
             theme.colorScheme.primary,
           ),
           const SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: cardBg,
+          Material(
+            color: cardBg,
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: borderColor),
+              side: BorderSide(color: borderColor),
             ),
+            clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
-                ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFDCFCE7),
-                    child: Icon(Icons.chat_outlined, color: Color(0xFF16A34A)),
-                  ),
-                  title: const Text('WhatsApp Sarpras Kampus', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                  subtitle: const Text('+62 812-9876-5432 · Jam Kerja 08.00–16.00'),
-                  trailing: const Icon(Icons.copy_rounded, size: 18, color: Colors.grey),
-                  onTap: () => _copyContact(context, settings, 'WhatsApp Sarpras', '+62 812-9876-5432'),
-                ),
-                const Divider(height: 1, indent: 64),
                 ListTile(
                   leading: const CircleAvatar(
                     backgroundColor: Color(0xFFEFF6FF),
                     child: Icon(Icons.email_outlined, color: Color(0xFF2563EB)),
                   ),
                   title: const Text('Email Helpdesk Fasilitas', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                  subtitle: const Text('sarpras@kampus.ac.id'),
+                  subtitle: const Text('sarpras@kampus.ac.id · Jam Kerja 08.00–16.00'),
                   trailing: const Icon(Icons.copy_rounded, size: 18, color: Colors.grey),
                   onTap: () => _copyContact(context, settings, 'Email Sarpras', 'sarpras@kampus.ac.id'),
                 ),
@@ -342,12 +332,13 @@ class HelpScreen extends StatelessWidget {
   }
 
   Widget _faqCard(Color bg, Color border, String question, String answer) {
-    return Container(
-      decoration: BoxDecoration(
-        color: bg,
+    return Material(
+      color: bg,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: border),
+        side: BorderSide(color: border),
       ),
+      clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         shape: const Border(),
         title: Text(question, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),

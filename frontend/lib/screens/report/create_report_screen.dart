@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/report_provider.dart';
 import 'qr_scanner_screen.dart';
 import 'report_form_screen.dart';
@@ -66,20 +67,18 @@ class _CreateReportScreenState extends State<CreateReportScreen> with SingleTick
     final reportProv = context.watch<ReportProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
         title: const Text(
           'Buat Laporan',
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFF1E3A8A),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: const Color(0xFF1E3A8A),
+          labelColor: context.primaryCol,
+          unselectedLabelColor: context.textSecondary,
+          indicatorColor: context.primaryCol,
           indicatorWeight: 3,
           onTap: (index) {
             if (index == 1) {
@@ -104,9 +103,9 @@ class _CreateReportScreenState extends State<CreateReportScreen> with SingleTick
             Container(
               height: 240,
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.subtleBg,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFCBD5E1), width: 1.5),
+                border: Border.all(color: context.borderCol, width: 1.5),
               ),
               child: reportProv.photoBytes != null
                   ? Stack(
@@ -138,16 +137,16 @@ class _CreateReportScreenState extends State<CreateReportScreen> with SingleTick
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.add_photo_alternate_outlined, size: 56, color: Colors.grey.shade400),
+                        Icon(Icons.add_photo_alternate_outlined, size: 56, color: context.textSecondary),
                         const SizedBox(height: 12),
-                        const Text(
+                        Text(
                           'Ambil Gambar Kerusakan',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF475569)),
+                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: context.textPrimary),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Kamera atau Galeri ponsel',
-                          style: TextStyle(fontSize: 13, color: Colors.grey.shade500),
+                          style: TextStyle(fontSize: 13, color: context.textSecondary),
                         ),
                       ],
                     ),
@@ -163,7 +162,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> with SingleTick
                     icon: const Icon(Icons.camera_alt),
                     label: const Text('Kamera'),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF1E3A8A),
+                      foregroundColor: context.primaryCol,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),
@@ -175,7 +174,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> with SingleTick
                     icon: const Icon(Icons.photo_library),
                     label: const Text('Galeri'),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF1E3A8A),
+                      foregroundColor: context.primaryCol,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),
@@ -200,21 +199,21 @@ class _CreateReportScreenState extends State<CreateReportScreen> with SingleTick
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: context.softPrimaryBg,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFBFDBFE)),
+                border: Border.all(color: context.primaryCol.withValues(alpha: 0.3)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.info_outline, color: Color(0xFF1E3A8A), size: 22),
+                  Icon(Icons.info_outline, color: context.primaryCol, size: 22),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       'Pastikan kerusakan terlihat jelas, cahaya cukup, dan seluruh objek masuk dalam frame. Ada QR di fasilitas? Pilih tab Scan QR.',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.blue.shade900,
+                        color: context.textPrimary,
                         height: 1.4,
                       ),
                     ),

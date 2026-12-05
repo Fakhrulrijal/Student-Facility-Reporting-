@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/report_provider.dart';
 import 'report_form_screen.dart';
 
@@ -145,15 +146,15 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                   child: Icon(Icons.priority_high_rounded, size: 40, color: Colors.amber.shade800),
                 ),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'QR Tidak Dikenali',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: context.textPrimary),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   'Kode bukan milik fasilitas kampus atau rusak. Coba scan ulang atau isi lokasi secara manual.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: Colors.grey.shade700, height: 1.4),
+                  style: TextStyle(fontSize: 13, color: context.textSecondary, height: 1.4),
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
@@ -250,7 +251,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.surfaceBg,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(

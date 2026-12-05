@@ -87,7 +87,6 @@ class AuthService {
   Future<UserModel> updateProfile({
     required String token,
     required String nama,
-    required String telepon,
   }) async {
     final url = Uri.parse('${ApiService.baseUrl}/api/v1/auth/profile');
     final response = await _client.put(
@@ -98,7 +97,6 @@ class AuthService {
       },
       body: jsonEncode({
         'nama': nama,
-        'telepon': telepon,
       }),
     );
 

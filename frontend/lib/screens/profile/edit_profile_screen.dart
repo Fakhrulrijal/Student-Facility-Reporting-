@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../widgets/user_avatar.dart';
@@ -17,7 +18,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _picker = ImagePicker();
   late final TextEditingController _namaController;
-  late final TextEditingController _teleponController;
 
   Uint8List? _selectedAvatarBytes;
   String? _selectedAvatarName;
@@ -27,13 +27,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.initState();
     final user = context.read<AuthProvider>().user;
     _namaController = TextEditingController(text: user?.nama ?? '');
-    _teleponController = TextEditingController(text: user?.telepon ?? '');
   }
 
   @override
   void dispose() {
     _namaController.dispose();
-    _teleponController.dispose();
     super.dispose();
   }
 
@@ -75,7 +73,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading: const Icon(Icons.camera_alt_outlined, color: Color(0xFF1E3A8A)),
+                leading: Icon(Icons.camera_alt_outlined, color: context.primaryCol),
                 title: Text(settings.tr('Ambil Foto dari Kamera', 'Take Photo from Camera')),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -83,7 +81,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined, color: Color(0xFF1E3A8A)),
+                leading: Icon(Icons.photo_library_outlined, color: context.primaryCol),
                 title: Text(settings.tr('Pilih dari Galeri', 'Choose from Gallery')),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -104,7 +102,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     final success = await auth.updateProfile(
       nama: _namaController.text.trim(),
-      telepon: _teleponController.text.trim(),
       avatarBytes: _selectedAvatarBytes,
       avatarFilename: _selectedAvatarName,
     );
@@ -148,10 +145,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final auth = context.watch<AuthProvider>();
     final settings = context.watch<SettingsProvider>();
     final user = auth.user;
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
+      backgroundColor: context.pageBg,
       appBar: AppBar(
         title: Text(
           settings.tr('Edit Profil', 'Edit Profile'),
@@ -169,23 +165,27 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               Center(
                 child: Stack(
                   children: [
-                    GestureDetector(
-                      onTap: () => _showAvatarOptions(settings),
-                      child: UserAvatar(
-                        fotoProfil: user?.fotoProfil ?? '',
-                        previewBytes: _selectedAvatarBytes,
-                        radius: 52,
+                    MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(
+                        onTap: () => _showAvatarOptions(settings),
+                        child: UserAvatar(
+                          fotoProfil: user?.fotoProfil ?? '',
+                          previewBytes: _selectedAvatarBytes,
+                          radius: 52,
+                        ),
                       ),
                     ),
                     Positioned(
                       bottom: 0,
                       right: 0,
                       child: Material(
-                        color: theme.colorScheme.primary,
+                        color: const Color(0xFF1E3A8A),
                         shape: const CircleBorder(),
                         elevation: 2,
                         child: InkWell(
                           customBorder: const CircleBorder(),
+                          hoverColor: Colors.white24,
                           onTap: () => _showAvatarOptions(settings),
                           child: const Padding(
                             padding: EdgeInsets.all(8),
@@ -212,14 +212,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               // Nama Lengkap (Editable)
               Text(
                 settings.tr('Nama Lengkap', 'Full Name'),
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimary),
               ),
               const SizedBox(height: 6),
               TextFormField(
                 controller: _namaController,
+                style: TextStyle(color: context.textPrimary),
                 decoration: InputDecoration(
                   hintText: settings.tr('Masukkan nama lengkap Anda', 'Enter your full name'),
-                  prefixIcon: const Icon(Icons.person_outline),
+                  prefixIcon: Icon(Icons.person_outline, color: context.primaryCol),
+                  filled: true,
+                  fillColor: context.surfaceBg,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 validator: (val) {
@@ -232,71 +235,39 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 18),
-
-              // Nomor WhatsApp / Telepon Aktif (Editable)
-              Text(
-                settings.tr('Nomor WhatsApp / Telepon Aktif', 'Active WhatsApp / Phone Number'),
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-              ),
-              const SizedBox(height: 6),
-              TextFormField(
-                controller: _teleponController,
-                keyboardType: TextInputType.phone,
-                decoration: InputDecoration(
-                  hintText: '0812xxxxxxxx',
-                  prefixIcon: const Icon(Icons.phone_android_outlined),
-                  helperText: settings.tr(
-                    'Digunakan petugas sarana prasarana jika perlu konfirmasi lokasi atau kondisi kerusakan.',
-                    'Used by facility technicians to confirm damage location or condition.',
-                  ),
-                  helperMaxLines: 2,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                validator: (val) {
-                  final cleaned = val?.trim() ?? '';
-                  if (cleaned.isNotEmpty && !RegExp(r'^[0-9+\-\s]{8,20}$').hasMatch(cleaned)) {
-                    return settings.tr(
-                      'Masukkan nomor telepon yang valid (8–20 digit).',
-                      'Please enter a valid phone number (8–20 digits).',
-                    );
-                  }
-                  return null;
-                },
-              ),
               const SizedBox(height: 22),
 
               // Email Kampus / Akun (Informasi / Kontak Pemulihan)
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+                  color: context.surfaceBg,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-                  ),
+                  border: Border.all(color: context.borderCol),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.verified_user_outlined, size: 18, color: theme.colorScheme.primary),
+                        Icon(Icons.verified_user_outlined, size: 18, color: context.primaryCol),
                         const SizedBox(width: 8),
                         Text(
                           settings.tr('Informasi Akun & Kontak Pemulihan', 'Account & Recovery Info'),
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: context.textPrimary),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     _buildInfoRow(
+                      context,
                       Icons.email_outlined,
                       settings.tr('Email Kampus / Pemulihan', 'Campus / Recovery Email'),
                       user?.email ?? '-',
                     ),
                     const SizedBox(height: 8),
                     _buildInfoRow(
+                      context,
                       Icons.badge_outlined,
                       'NIM / NIP',
                       user?.nomorInduk ?? '-',
@@ -304,6 +275,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     if ((user?.prodi ?? '').isNotEmpty) ...[
                       const SizedBox(height: 8),
                       _buildInfoRow(
+                        context,
                         Icons.school_outlined,
                         settings.tr('Program Studi / Unit', 'Department / Unit'),
                         user!.prodi,
@@ -333,7 +305,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primary,
+                    backgroundColor: const Color(0xFF1E3A8A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -346,17 +318,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildInfoRow(IconData icon, String label, String value) {
+  Widget _buildInfoRow(BuildContext context, IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: Colors.grey),
+        Icon(icon, size: 16, color: context.textSecondary),
         const SizedBox(width: 8),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey)),
-              Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              Text(label, style: TextStyle(fontSize: 11, color: context.textSecondary)),
+              Text(value, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary)),
             ],
           ),
         ),

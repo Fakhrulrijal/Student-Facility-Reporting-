@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../models/report_model.dart';
 import '../../providers/admin_provider.dart';
 import '../../widgets/error_dialog.dart';
@@ -71,14 +72,12 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
     final r = widget.report;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Tolak Laporan',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: context.textPrimary),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -90,9 +89,9 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFFEF2F2),
+                color: context.isDark ? Colors.red.withValues(alpha: 0.16) : const Color(0xFFFEF2F2),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.red.shade200),
+                border: Border.all(color: Colors.red.shade300),
               ),
               child: Row(
                 children: [
@@ -101,7 +100,11 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
                   Expanded(
                     child: Text(
                       '${r.kategori} - ${r.lokasi} · ${r.nomorTiket}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF991B1B)),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                        color: context.isDark ? Colors.red.shade200 : const Color(0xFF991B1B),
+                      ),
                     ),
                   ),
                 ],
@@ -110,14 +113,15 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
             const SizedBox(height: 24),
 
             // Alasan Penolakan Textarea (Slide 22 Mockup)
-            const Text(
+            Text(
               'Alasan Penolakan (wajib)',
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: context.textPrimary),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: _alasanController,
               maxLines: 4,
+              style: TextStyle(color: context.textPrimary),
               onChanged: (_) {
                 if (_alasanError != null) setState(() => _alasanError = null);
               },
@@ -125,7 +129,7 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
                 hintText: 'Tuliskan alasan mengapa laporan tidak layak diproses...',
                 errorText: _alasanError,
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
+                fillColor: context.inputBg,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               ),
             ),
@@ -135,18 +139,18 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: context.softPrimaryBg,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFBFDBFE)),
+                border: Border.all(color: context.primaryCol.withValues(alpha: 0.3)),
               ),
               child: Row(
-                children: const [
-                  Icon(Icons.info_outline, color: Color(0xFF1E3A8A), size: 20),
-                  SizedBox(width: 10),
+                children: [
+                  Icon(Icons.info_outline, color: context.primaryCol, size: 20),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Pelapor akan menerima notifikasi beserta alasan ini.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF1E3A8A), fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: 13, color: context.primaryCol, fontWeight: FontWeight.w500),
                     ),
                   ),
                 ],
@@ -184,8 +188,8 @@ class _AdminRejectReportScreenState extends State<AdminRejectReportScreen> {
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.grey.shade700,
-                  side: const BorderSide(color: Color(0xFFCBD5E1)),
+                  foregroundColor: context.textSecondary,
+                  side: BorderSide(color: context.borderCol),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 child: const Text('Batal', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),

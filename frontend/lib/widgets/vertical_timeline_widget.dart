@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme.dart';
 import '../models/timeline_model.dart';
 
 class VerticalTimelineWidget extends StatelessWidget {
@@ -102,22 +103,22 @@ class VerticalTimelineWidget extends StatelessWidget {
                                   ? FontWeight.bold
                                   : FontWeight.w500,
                               color: stage.isCurrent || stage.isCompleted
-                                  ? const Color(0xFF1E293B)
-                                  : const Color(0xFF94A3B8),
+                                  ? context.textPrimary
+                                  : context.textSecondary,
                             ),
                           ),
                           if (stage.isCurrent)
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: context.softPrimaryBg,
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'Saat Ini',
                                 style: TextStyle(
                                   fontSize: 10,
-                                  color: Color(0xFF1D4ED8),
+                                  color: context.primaryCol,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -129,7 +130,7 @@ class VerticalTimelineWidget extends StatelessWidget {
                         _formatTimestamp(stage.timestamp),
                         style: TextStyle(
                           fontSize: 12,
-                          color: stage.timestamp != null ? Colors.grey.shade600 : Colors.grey.shade400,
+                          color: stage.timestamp != null ? context.textSecondary : context.textSecondary.withValues(alpha: 0.6),
                         ),
                       ),
                       if (stage.catatan != null && stage.catatan!.isNotEmpty && stage.catatan != '–') ...[
@@ -137,14 +138,14 @@ class VerticalTimelineWidget extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: context.subtleBg,
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: context.borderCol),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.notes_rounded, size: 16, color: Color(0xFF64748B)),
+                              Icon(Icons.notes_rounded, size: 16, color: context.textSecondary),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme.dart';
 
 class ErrorDialog extends StatelessWidget {
   final String title;
@@ -46,7 +47,7 @@ class ErrorDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.red.shade50,
+                color: context.isDark ? Colors.red.withValues(alpha: 0.16) : Colors.red.shade50,
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -59,10 +60,10 @@ class ErrorDialog extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1A202C),
+                color: context.textPrimary,
               ),
             ),
             const SizedBox(height: 10),
@@ -71,7 +72,7 @@ class ErrorDialog extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.grey.shade700,
+                color: context.textSecondary,
                 height: 1.4,
               ),
             ),

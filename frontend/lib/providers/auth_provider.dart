@@ -75,7 +75,6 @@ class AuthProvider with ChangeNotifier {
 
   Future<bool> updateProfile({
     required String nama,
-    required String telepon,
     List<int>? avatarBytes,
     String? avatarFilename,
   }) async {
@@ -103,7 +102,6 @@ class AuthProvider with ChangeNotifier {
       updatedUser = await _authService.updateProfile(
         token: _token!,
         nama: nama,
-        telepon: telepon,
       );
       _user = updatedUser;
       _isLoading = false;

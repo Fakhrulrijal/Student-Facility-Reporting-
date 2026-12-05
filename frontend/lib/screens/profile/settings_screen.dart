@@ -67,12 +67,13 @@ class SettingsScreen extends StatelessWidget {
         children: [
           // 1. Tampilan / Tema
           _buildSectionTitle(settings.tr('Tampilan / Tema', 'Appearance / Theme')),
-          Container(
-            decoration: BoxDecoration(
-              color: cardBg,
+          Material(
+            color: cardBg,
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: borderColor),
+              side: BorderSide(color: borderColor),
             ),
+            clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 _buildThemeOption(
@@ -108,12 +109,13 @@ class SettingsScreen extends StatelessWidget {
 
           // 2. Bahasa
           _buildSectionTitle(settings.tr('Bahasa Aplikasi', 'App Language')),
-          Container(
-            decoration: BoxDecoration(
-              color: cardBg,
+          Material(
+            color: cardBg,
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: borderColor),
+              side: BorderSide(color: borderColor),
             ),
+            clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 ListTile(
@@ -140,12 +142,13 @@ class SettingsScreen extends StatelessWidget {
 
           // 3. Notifikasi Laporan
           _buildSectionTitle(settings.tr('Notifikasi Laporan', 'Report Notifications')),
-          Container(
-            decoration: BoxDecoration(
-              color: cardBg,
+          Material(
+            color: cardBg,
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: borderColor),
+              side: BorderSide(color: borderColor),
             ),
+            clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 SwitchListTile(
@@ -189,12 +192,13 @@ class SettingsScreen extends StatelessWidget {
 
           // 4. Penyimpanan Lokal & Cache
           _buildSectionTitle(settings.tr('Penyimpanan Lokal', 'Local Storage')),
-          Container(
-            decoration: BoxDecoration(
-              color: cardBg,
+          Material(
+            color: cardBg,
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: borderColor),
+              side: BorderSide(color: borderColor),
             ),
+            clipBehavior: Clip.antiAlias,
             child: ListTile(
               leading: const Icon(Icons.cleaning_services_outlined, color: Color(0xFFD97706)),
               title: Text(

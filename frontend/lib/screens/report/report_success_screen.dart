@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/report_provider.dart';
 import '../home/main_navigation_shell.dart';
 
@@ -12,7 +13,7 @@ class ReportSuccessScreen extends StatelessWidget {
     final ticketNo = reportProv.lastSubmittedReport?.nomorTiket ?? '#TK-0012';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 24.0),
@@ -28,7 +29,7 @@ class ReportSuccessScreen extends StatelessWidget {
                   width: 90,
                   height: 90,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: context.isDark ? const Color(0xFF16A34A).withValues(alpha: 0.2) : const Color(0xFFDCFCE7),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -40,13 +41,13 @@ class ReportSuccessScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              const Text(
+              Text(
                 'Laporan Diajukan',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E293B),
+                  color: context.textPrimary,
                 ),
               ),
               const SizedBox(height: 12),
@@ -57,24 +58,24 @@ class ReportSuccessScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Tiket $ticketNo',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E3A8A),
+                      color: context.primaryCol,
                     ),
                   ),
                   const SizedBox(width: 10),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFEF3C7),
+                      color: context.isDark ? const Color(0xFFB45309).withValues(alpha: 0.3) : const Color(0xFFFEF3C7),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Diajukan',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFFB45309),
+                        color: context.isDark ? const Color(0xFFFCD34D) : const Color(0xFFB45309),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -88,7 +89,7 @@ class ReportSuccessScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: Colors.grey.shade600,
+                  color: context.textSecondary,
                   height: 1.4,
                 ),
               ),
@@ -126,8 +127,8 @@ class ReportSuccessScreen extends StatelessWidget {
                     );
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF1E3A8A),
-                    side: const BorderSide(color: Color(0xFFCBD5E1)),
+                    foregroundColor: context.primaryCol,
+                    side: BorderSide(color: context.borderCol),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                   child: const Text('Kembali ke Home', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),

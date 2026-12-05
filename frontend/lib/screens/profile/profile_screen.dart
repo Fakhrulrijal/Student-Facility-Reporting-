@@ -61,18 +61,11 @@ class ProfileScreen extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  if ((user?.telepon ?? '').isNotEmpty) ...[
+                  if (user?.email.isNotEmpty ?? false) ...[
                     const SizedBox(height: 4),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.phone_android, size: 13, color: Colors.grey.shade500),
-                        const SizedBox(width: 4),
-                        Text(
-                          user!.telepon,
-                          style: TextStyle(fontSize: 12.5, color: Colors.grey.shade500),
-                        ),
-                      ],
+                    Text(
+                      user!.email,
+                      style: TextStyle(fontSize: 12.5, color: Colors.grey.shade500),
                     ),
                   ],
                   const SizedBox(height: 6),
@@ -97,19 +90,20 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 32),
 
             // Profile Actions List
-            Container(
-              decoration: BoxDecoration(
-                color: cardBg,
+            Material(
+              color: cardBg,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: borderColor),
+                side: BorderSide(color: borderColor),
               ),
+              clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
                   _buildProfileTile(
                     context: context,
                     icon: Icons.person_outline,
                     title: settings.tr('Edit Profil', 'Edit Profile'),
-                    subtitle: settings.tr('Foto profil, nama, WhatsApp & info akun', 'Avatar, name, WhatsApp & account info'),
+                    subtitle: settings.tr('Foto profil, nama lengkap & info akun', 'Avatar, full name & account info'),
                     onTap: () {
                       Navigator.push(
                         context,

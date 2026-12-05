@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme.dart';
 import '../../models/admin_model.dart';
 import 'admin_navigation_shell.dart';
 
@@ -12,7 +13,7 @@ class AdminStatusUpdatedScreen extends StatelessWidget {
     final isRejected = result.statusBaru == 'Ditolak';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 24.0),
@@ -28,7 +29,9 @@ class AdminStatusUpdatedScreen extends StatelessWidget {
                   width: 90,
                   height: 90,
                   decoration: BoxDecoration(
-                    color: isRejected ? const Color(0xFFFEE2E2) : const Color(0xFFDCFCE7),
+                    color: isRejected
+                        ? (context.isDark ? Colors.red.withValues(alpha: 0.2) : const Color(0xFFFEE2E2))
+                        : (context.isDark ? Colors.green.withValues(alpha: 0.2) : const Color(0xFFDCFCE7)),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -43,20 +46,20 @@ class AdminStatusUpdatedScreen extends StatelessWidget {
               Text(
                 isRejected ? 'Laporan Ditolak' : 'Status Diperbarui',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E293B),
+                  color: context.textPrimary,
                 ),
               ),
               const SizedBox(height: 12),
 
-              const Text(
+              Text(
                 'Perubahan tersimpan di database dan notifikasi terkirim ke pelapor.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF64748B),
+                  color: context.textSecondary,
                   height: 1.4,
                 ),
               ),
@@ -67,19 +70,19 @@ class AdminStatusUpdatedScreen extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: context.subtleBg,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFCBD5E1)),
+                    border: Border.all(color: context.borderCol),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         'Tiket ${result.nomorTiket}',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF1E3A8A)),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: context.primaryCol),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.grey),
+                      Icon(Icons.arrow_forward_rounded, size: 16, color: context.textSecondary),
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -106,32 +109,32 @@ class AdminStatusUpdatedScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: context.surfaceBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: context.borderCol),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.notifications_active_outlined, size: 16, color: Color(0xFF1E3A8A)),
+                        Icon(Icons.notifications_active_outlined, size: 16, color: context.primaryCol),
                         const SizedBox(width: 8),
-                        const Text(
+                        Text(
                           'Pesan Notifikasi ke Pelapor:',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF64748B)),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: context.textSecondary),
                         ),
                       ],
                     ),
                     const SizedBox(height: 6),
                     Text(
                       result.notificationTitle,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: context.textPrimary),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       result.notificationBody,
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade700, height: 1.3),
+                      style: TextStyle(fontSize: 12, color: context.textSecondary, height: 1.3),
                     ),
                   ],
                 ),
@@ -176,8 +179,8 @@ class AdminStatusUpdatedScreen extends StatelessWidget {
                     );
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF1E3A8A),
-                    side: const BorderSide(color: Color(0xFFCBD5E1)),
+                    foregroundColor: context.primaryCol,
+                    side: BorderSide(color: context.borderCol),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                   child: const Text('Ke Dashboard', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),

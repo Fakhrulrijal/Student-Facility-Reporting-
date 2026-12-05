@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/custom_text_field.dart';
 import '../../widgets/error_dialog.dart';
@@ -132,14 +133,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final auth = context.watch<AuthProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
         title: const Text(
           'Registrasi Akun',
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
         centerTitle: true,
       ),
@@ -155,7 +154,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 label: 'Nama Lengkap',
                 hint: 'Nama sesuai KTM',
                 errorText: _namaError,
-                prefixIcon: const Icon(Icons.person_outline, color: Color(0xFF1E3A8A)),
+                prefixIcon: Icon(Icons.person_outline, color: context.primaryCol),
               ),
               const SizedBox(height: 16),
 
@@ -166,7 +165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 hint: 'Masukkan NIM (8 digit angka)',
                 keyboardType: TextInputType.number,
                 errorText: _nimError,
-                prefixIcon: const Icon(Icons.badge_outlined, color: Color(0xFF1E3A8A)),
+                prefixIcon: Icon(Icons.badge_outlined, color: context.primaryCol),
               ),
               const SizedBox(height: 16),
 
@@ -177,7 +176,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 hint: 'nama@kampus.ac.id',
                 keyboardType: TextInputType.emailAddress,
                 errorText: _emailError,
-                prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF1E3A8A)),
+                prefixIcon: Icon(Icons.email_outlined, color: context.primaryCol),
               ),
               const SizedBox(height: 16),
 
@@ -188,11 +187,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 hint: 'Minimal 8 karakter',
                 obscureText: _obscurePassword,
                 errorText: _passwordError,
-                prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xFF1E3A8A)),
+                prefixIcon: Icon(Icons.lock_outline_rounded, color: context.primaryCol),
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                    color: Colors.grey.shade600,
+                    color: context.textSecondary,
                   ),
                   onPressed: () {
                     setState(() {
@@ -207,32 +206,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Peran',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF2D3748),
+                      color: context.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF7FAFC),
+                      color: context.inputBg,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: context.borderCol),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: _selectedRole,
                         isExpanded: true,
+                        dropdownColor: context.surfaceBg,
                         items: _roleOptions.map((role) {
                           return DropdownMenuItem<String>(
                             value: role,
                             child: Text(
                               role,
-                              style: const TextStyle(fontSize: 14, color: Color(0xFF2D3748)),
+                              style: TextStyle(fontSize: 14, color: context.textPrimary),
                             ),
                           );
                         }).toList(),
@@ -283,9 +283,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFEF2F2),
+                  color: context.isDark ? Colors.red.withValues(alpha: 0.14) : const Color(0xFFFEF2F2),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.red.shade200),
+                  border: Border.all(color: Colors.red.shade300),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

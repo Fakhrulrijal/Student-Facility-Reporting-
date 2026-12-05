@@ -68,7 +68,6 @@ class UserResponse(BaseModel):
 
 class UserProfileUpdateRequest(BaseModel):
     nama: Optional[str] = None
-    telepon: Optional[str] = None
     foto_profil: Optional[str] = None
 
     @field_validator("nama")
@@ -79,16 +78,6 @@ class UserProfileUpdateRequest(BaseModel):
         v = v.strip()
         if len(v) < 2:
             raise ValueError("Nama lengkap minimal 2 karakter.")
-        return v
-
-    @field_validator("telepon")
-    @classmethod
-    def validate_telepon_update(cls, v: Optional[str]) -> Optional[str]:
-        if v is None:
-            return None
-        v = v.strip()
-        if v and not re.match(r"^[0-9+\-\s]{8,20}$", v):
-            raise ValueError("Nomor WhatsApp / Telepon harus berupa 8-20 digit angka yang valid.")
         return v
 
 class TokenResponse(BaseModel):

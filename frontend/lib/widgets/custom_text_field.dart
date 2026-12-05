@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -29,16 +30,17 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasError = errorText != null && errorText!.isNotEmpty;
+    final errorFill = context.isDark ? Colors.red.withValues(alpha: 0.14) : const Color(0xFFFFF5F5);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF2D3748),
+            color: context.textPrimary,
           ),
         ),
         const SizedBox(height: 6),
@@ -48,30 +50,31 @@ class CustomTextField extends StatelessWidget {
           keyboardType: keyboardType,
           maxLines: maxLines,
           onChanged: onChanged,
+          style: TextStyle(color: context.textPrimary),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+            hintStyle: TextStyle(color: context.textSecondary.withValues(alpha: 0.7), fontSize: 14),
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: hasError ? const Color(0xFFFFF5F5) : const Color(0xFFF7FAFC),
+            fillColor: hasError ? errorFill : context.inputBg,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(
-                color: hasError ? Colors.red.shade400 : Colors.grey.shade300,
+                color: hasError ? Colors.red.shade400 : context.borderCol,
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(
-                color: hasError ? Colors.red.shade400 : Colors.grey.shade300,
+                color: hasError ? Colors.red.shade400 : context.borderCol,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(
-                color: hasError ? Colors.red.shade600 : const Color(0xFF1E3A8A),
+                color: hasError ? Colors.red.shade600 : context.primaryCol,
                 width: 1.5,
               ),
             ),

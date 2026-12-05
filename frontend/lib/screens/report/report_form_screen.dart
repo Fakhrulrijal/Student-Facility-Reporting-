@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/report_provider.dart';
 import 'qr_scanner_screen.dart';
 import 'review_report_screen.dart';
@@ -85,11 +86,9 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
     final reportProv = context.watch<ReportProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
         title: const Text('Lokasi & Deskripsi', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -104,25 +103,25 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: context.subtleBg,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFCBD5E1)),
+                    border: Border.all(color: context.borderCol),
                   ),
-                  child: const Icon(Icons.broken_image, size: 36, color: Color(0xFF64748B)),
+                  child: Icon(Icons.broken_image, size: 36, color: context.textSecondary),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Foto Kerusakan',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1E293B)),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimary),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         reportProv.kodeQr != null ? 'Aset: ${reportProv.kodeQr}' : 'Foto terlampir',
-                        style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                        style: TextStyle(fontSize: 12, color: context.textSecondary),
                       ),
                     ],
                   ),
@@ -135,12 +134,12 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Tambah Lokasi',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFF2D3748)),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: context.textPrimary),
                 ),
                 ActionChip(
-                  avatar: const Icon(Icons.qr_code_scanner, size: 14, color: Color(0xFF1E3A8A)),
+                  avatar: Icon(Icons.qr_code_scanner, size: 14, color: context.primaryCol),
                   label: const Text('Scan QR', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                   onPressed: () {
                     Navigator.push(
@@ -154,21 +153,22 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
             const SizedBox(height: 6),
             TextField(
               controller: _lokasiController,
+              style: TextStyle(color: context.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Contoh: Ruang A002 – Gedung A',
                 errorText: _lokasiError,
-                prefixIcon: const Icon(Icons.location_on_outlined, color: Color(0xFF1E3A8A)),
+                prefixIcon: Icon(Icons.location_on_outlined, color: context.primaryCol),
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
+                fillColor: context.inputBg,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               ),
             ),
             const SizedBox(height: 20),
 
             // Kategori Fasilitas
-            const Text(
+            Text(
               'Kategori Fasilitas',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFF2D3748)),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: context.textPrimary),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -180,7 +180,7 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                   selected: isSelected,
                   selectedColor: const Color(0xFF1E3A8A),
                   labelStyle: TextStyle(
-                    color: isSelected ? Colors.white : const Color(0xFF334155),
+                    color: isSelected ? Colors.white : context.textPrimary,
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
                   onSelected: (selected) {
@@ -192,9 +192,9 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
             const SizedBox(height: 20),
 
             // Tingkat Keparahan
-            const Text(
+            Text(
               'Tingkat Keparahan',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFF2D3748)),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: context.textPrimary),
             ),
             const SizedBox(height: 6),
             Row(
@@ -203,10 +203,10 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                   child: RadioListTile<String>(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    title: Text(kep, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                    title: Text(kep, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.textPrimary)),
                     value: kep,
                     groupValue: _selectedKeparahan,
-                    activeColor: const Color(0xFF1E3A8A),
+                    activeColor: context.primaryCol,
                     onChanged: (val) {
                       if (val != null) setState(() => _selectedKeparahan = val);
                     },
@@ -217,19 +217,20 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
             const SizedBox(height: 16),
 
             // Deskripsi
-            const Text(
+            Text(
               'Deskripsi Kerusakan',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFF2D3748)),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: context.textPrimary),
             ),
             const SizedBox(height: 6),
             TextField(
               controller: _deskripsiController,
               maxLines: 4,
+              style: TextStyle(color: context.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Jelaskan kondisi kerusakan fasilitas...',
                 errorText: _deskripsiError,
                 filled: true,
-                fillColor: const Color(0xFFF8FAFC),
+                fillColor: context.inputBg,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               ),
             ),

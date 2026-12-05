@@ -123,15 +123,14 @@ def run_tests():
     assert res_me.json()["nomor_induk"] == nim_new
     print("✅ Akses Protected Route (/api/v1/auth/me) via JWT: OK")
 
-    # 2.10 Update Profil Pengguna (Nama & Nomor WhatsApp/Telepon)
+    # 2.10 Update Profil Pengguna (Nama Lengkap)
     res_upd = client.put(
         "/api/v1/auth/profile",
-        json={"nama": "Mahasiswa Test Edited", "telepon": "081234567899"},
+        json={"nama": "Mahasiswa Test Edited"},
         headers={"Authorization": f"Bearer {token}"}
     )
     assert res_upd.status_code == 200, f"Profile update failed: {res_upd.text}"
     assert res_upd.json()["nama"] == "Mahasiswa Test Edited"
-    assert res_upd.json()["telepon"] == "081234567899"
     print("✅ Update Profil Pengguna (PUT /api/v1/auth/profile): OK")
 
     # 2.11 Upload Foto Profil Pengguna

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/report_provider.dart';
 import '../../widgets/error_dialog.dart';
@@ -34,11 +35,9 @@ class ReviewReportScreen extends StatelessWidget {
     final reportProv = context.watch<ReportProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.pageBg,
       appBar: AppBar(
         title: const Text('Tinjau Laporan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E3A8A),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -50,49 +49,53 @@ class ReviewReportScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: context.surfaceBg,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: context.borderCol),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Lokasi Fasilitas', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  Text('Lokasi Fasilitas', style: TextStyle(fontSize: 12, color: context.textSecondary)),
                   const SizedBox(height: 2),
                   Text(
                     reportProv.lokasi,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.textPrimary),
                   ),
                   const Divider(height: 24),
 
-                  const Text('Kategori Kerusakan', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  Text('Kategori Kerusakan', style: TextStyle(fontSize: 12, color: context.textSecondary)),
                   const SizedBox(height: 2),
                   Text(
                     reportProv.kategori,
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1E293B)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: context.textPrimary),
                   ),
                   const Divider(height: 24),
 
-                  const Text('Tingkat Keparahan', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  Text('Tingkat Keparahan', style: TextStyle(fontSize: 12, color: context.textSecondary)),
                   const SizedBox(height: 4),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFEF3C7),
+                      color: context.isDark ? const Color(0xFFB45309).withValues(alpha: 0.3) : const Color(0xFFFEF3C7),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       reportProv.tingkatKeparahan,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFFB45309)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: context.isDark ? const Color(0xFFFCD34D) : const Color(0xFFB45309),
+                      ),
                     ),
                   ),
                   const Divider(height: 24),
 
-                  const Text('Deskripsi Kerusakan', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  Text('Deskripsi Kerusakan', style: TextStyle(fontSize: 12, color: context.textSecondary)),
                   const SizedBox(height: 4),
                   Text(
                     reportProv.deskripsi,
-                    style: const TextStyle(fontSize: 14, color: Color(0xFF334155), height: 1.4),
+                    style: TextStyle(fontSize: 14, color: context.textPrimary, height: 1.4),
                   ),
                 ],
               ),
@@ -103,18 +106,18 @@ class ReviewReportScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: context.softPrimaryBg,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFBFDBFE)),
+                border: Border.all(color: context.primaryCol.withValues(alpha: 0.3)),
               ),
               child: Row(
-                children: const [
-                  Icon(Icons.info_outline, color: Color(0xFF1E3A8A), size: 20),
-                  SizedBox(width: 10),
+                children: [
+                  Icon(Icons.info_outline, color: context.primaryCol, size: 20),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Periksa kembali data laporan sebelum dikirim.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF1E3A8A), fontWeight: FontWeight.w500),
+                      style: TextStyle(fontSize: 13, color: context.primaryCol, fontWeight: FontWeight.w500),
                     ),
                   ),
                 ],
@@ -147,8 +150,8 @@ class ReviewReportScreen extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF1E3A8A),
-                  side: const BorderSide(color: Color(0xFFCBD5E1)),
+                  foregroundColor: context.primaryCol,
+                  side: BorderSide(color: context.borderCol),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 child: const Text('Revisi / Edit', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),

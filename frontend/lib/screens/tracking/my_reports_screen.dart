@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/report_provider.dart';
+import '../../providers/settings_provider.dart';
 import '../../widgets/status_badge.dart';
 import '../report/create_report_screen.dart';
 import 'report_detail_screen.dart';
@@ -45,16 +47,16 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
   @override
   Widget build(BuildContext context) {
     final reportProv = context.watch<ReportProvider>();
+    final settings = context.watch<SettingsProvider>();
     final filteredList = reportProv.filteredUserReports;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.pageBg,
       appBar: AppBar(
-        title: const Text(
-          'Laporan Saya',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+        title: Text(
+          settings.tr('Laporan Saya', 'My Reports'),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: context.textPrimary),
         ),
-        backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
       ),
@@ -62,44 +64,49 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
         children: [
           // Segmented Tab Bar (Slide 14)
           Container(
-            color: Colors.white,
+            color: context.surfaceBg,
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             child: Container(
               height: 44,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.subtleBg,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: _tabs.map((tab) {
                   final isSelected = reportProv.selectedTab == tab;
                   return Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        reportProv.setSelectedTab(tab);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: isSelected ? Colors.white : Colors.transparent,
-                          borderRadius: BorderRadius.circular(8),
-                          boxShadow: isSelected
-                              ? [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.06),
-                                    blurRadius: 4,
-                                    offset: const Offset(0, 2),
-                                  )
-                                ]
-                              : null,
-                        ),
-                        child: Center(
-                          child: Text(
-                            tab,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                              color: isSelected ? const Color(0xFF1E3A8A) : const Color(0xFF64748B),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        hoverColor: context.hoverTint,
+                        onTap: () {
+                          reportProv.setSelectedTab(tab);
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: isSelected ? context.surfaceBg : Colors.transparent,
+                            borderRadius: BorderRadius.circular(8),
+                            boxShadow: isSelected
+                                ? [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.08),
+                                      blurRadius: 4,
+                                      offset: const Offset(0, 2),
+                                    )
+                                  ]
+                                : null,
+                          ),
+                          child: Center(
+                            child: Text(
+                              tab,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                color: isSelected ? context.primaryCol : context.textSecondary,
+                              ),
                             ),
                           ),
                         ),
@@ -110,7 +117,7 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
               ),
             ),
           ),
-          const Divider(height: 1, color: Color(0xFFE2E8F0)),
+          Divider(height: 1, color: context.borderCol),
 
           // Konten List Laporan / Empty State
           Expanded(
@@ -133,22 +140,22 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                                   width: 80,
                                   height: 80,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEFF6FF),
+                                    color: context.softPrimaryBg,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.help_outline_rounded,
                                     size: 44,
-                                    color: Color(0xFF1E3A8A),
+                                    color: context.primaryCol,
                                   ),
                                 ),
                                 const SizedBox(height: 18),
-                                const Text(
+                                Text(
                                   'Belum Ada Laporan',
                                   style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1E293B),
+                                    color: context.textPrimary,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -157,7 +164,7 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 13,
-                                    color: Colors.grey.shade600,
+                                    color: context.textSecondary,
                                     height: 1.4,
                                   ),
                                 ),
@@ -191,7 +198,7 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                           separatorBuilder: (_, __) => const SizedBox(height: 12),
                           itemBuilder: (ctx, index) {
                             final item = filteredList[index];
-                            return InkWell(
+                            return HoverTapBox(
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -201,78 +208,64 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                                 );
                               },
                               borderRadius: BorderRadius.circular(14),
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.02),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
+                              padding: const EdgeInsets.all(16),
+                              child: Row(
+                                children: [
+                                  // Thumbnail Foto
+                                  Container(
+                                    width: 60,
+                                    height: 60,
+                                    decoration: BoxDecoration(
+                                      color: context.subtleBg,
+                                      borderRadius: BorderRadius.circular(10),
                                     ),
-                                  ],
-                                ),
-                                child: Row(
-                                  children: [
-                                    // Thumbnail Foto
-                                    Container(
-                                      width: 60,
-                                      height: 60,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFF1F5F9),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: const Icon(
-                                        Icons.photo_outlined,
-                                        color: Color(0xFF1E3A8A),
-                                        size: 26,
-                                      ),
+                                    child: Icon(
+                                      Icons.photo_outlined,
+                                      color: context.primaryCol,
+                                      size: 26,
                                     ),
-                                    const SizedBox(width: 14),
+                                  ),
+                                  const SizedBox(width: 14),
 
-                                    // Rincian Fasilitas & Ruangan
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '${item.kategori} - ${item.lokasi}',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 14,
-                                              color: Color(0xFF0F172A),
-                                            ),
+                                  // Rincian Fasilitas & Ruangan
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '${item.kategori} - ${item.lokasi}',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 14,
+                                            color: context.textPrimary,
                                           ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            _formatDate(item.createdAt),
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              color: Colors.grey.shade500,
-                                            ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          _formatDate(item.createdAt),
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: context.textSecondary,
                                           ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            item.nomorTiket,
-                                            style: const TextStyle(
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w600,
-                                              color: Color(0xFF1E3A8A),
-                                            ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          item.nomorTiket,
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w600,
+                                            color: context.primaryCol,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
+                                  ),
 
-                                    // Badge Status (Slide 14)
-                                    StatusBadge(status: item.status),
-                                  ],
-                                ),
+                                  // Badge Status (Slide 14)
+                                  StatusBadge(status: item.status),
+                                ],
                               ),
                             );
                           },

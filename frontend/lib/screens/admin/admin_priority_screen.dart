@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/app_theme.dart';
 import '../../models/priority_model.dart';
 import '../../models/report_model.dart';
 import '../../providers/priority_provider.dart';
@@ -86,11 +87,11 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
                     children: [
                       Text(
                         'Rincian Skor Urgensi AI',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: ctx.textPrimary),
                       ),
                       Text(
                         '${item.nomorTiket} · Rank #${item.rank}',
-                        style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                        style: TextStyle(color: ctx.textSecondary, fontSize: 13),
                       ),
                     ],
                   ),
@@ -118,21 +119,21 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: ctx.subtleBg,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: ctx.borderCol),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
                       'FORMULA KOMPOSIT SKOR URGENSI',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: Color(0xFF64748B)),
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: ctx.textSecondary),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
                       'Skor = (0.40 × Keparahan) + (0.30 × Frekuensi) + (0.30 × Dampak)',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF1E293B)),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ctx.textPrimary),
                     ),
                   ],
                 ),
@@ -141,6 +142,7 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
 
               // 1. Keparahan Laporan (40%)
               _buildVariableTile(
+                context: ctx,
                 title: '1. Keparahan Laporan (Bobot 40%)',
                 subTitle: 'Kondisi: ${item.tingkatKeparahan} (Nilai: ${bd.keparahanNilai.toInt()})',
                 subskorText: '+${bd.keparahanSubskor.toStringAsFixed(1)} pts',
@@ -151,6 +153,7 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
 
               // 2. Frekuensi Kerusakan (30%)
               _buildVariableTile(
+                context: ctx,
                 title: '2. Frekuensi Kerusakan (Bobot 30%)',
                 subTitle: '${bd.frekuensiCount} laporan terkait aset/gedung sama (Nilai: ${bd.frekuensiNilai.toInt()})',
                 subskorText: '+${bd.frekuensiSubskor.toStringAsFixed(1)} pts',
@@ -161,6 +164,7 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
 
               // 3. Dampak Fasilitas (30%)
               _buildVariableTile(
+                context: ctx,
                 title: '3. Dampak Fasilitas (Bobot 30%)',
                 subTitle: bd.dampakKeterangan,
                 subskorText: '+${bd.dampakSubskor.toStringAsFixed(1)} pts',
@@ -173,27 +177,27 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: ctx.softPrimaryBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  border: Border.all(color: ctx.primaryCol.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.auto_awesome, color: Color(0xFF1E3A8A), size: 20),
+                    Icon(Icons.auto_awesome, color: ctx.primaryCol, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Rekomendasi Operasional AI:',
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF1E3A8A)),
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: ctx.primaryCol),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             item.rekomendasiTindakan,
-                            style: const TextStyle(fontSize: 12.5, color: Color(0xFF1E293B)),
+                            style: TextStyle(fontSize: 12.5, color: ctx.textPrimary),
                           ),
                         ],
                       ),
@@ -223,6 +227,7 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
   }
 
   static Widget _buildVariableTile({
+    required BuildContext context,
     required String title,
     required String subTitle,
     required String subskorText,
@@ -232,9 +237,9 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.surfaceBg,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: context.borderCol),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -244,7 +249,7 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF0F172A)),
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: context.textPrimary),
               ),
               Text(
                 subskorText,
@@ -255,14 +260,14 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
           const SizedBox(height: 4),
           Text(
             subTitle,
-            style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600),
+            style: TextStyle(fontSize: 11.5, color: context.textSecondary),
           ),
           const SizedBox(height: 8),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: progress.clamp(0.0, 1.0),
-              backgroundColor: Colors.grey.shade100,
+              backgroundColor: context.subtleBg,
               valueColor: AlwaysStoppedAnimation<Color>(color),
               minHeight: 6,
             ),
@@ -304,30 +309,29 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
     final summary = provider.summary;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: context.pageBg,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Prioritas Penanganan AI',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF0F172A)),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: context.textPrimary),
         ),
-        backgroundColor: Colors.white,
         elevation: 0,
         actions: [
           IconButton(
             icon: provider.isRecalculating
-                ? const SizedBox(
+                ? SizedBox(
                     width: 20,
                     height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1E3A8A)),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: context.primaryCol),
                   )
-                : const Icon(Icons.sync_rounded, color: Color(0xFF1E3A8A)),
+                : Icon(Icons.sync_rounded, color: context.primaryCol),
             tooltip: 'Hitung Ulang Prioritas AI',
             onPressed: provider.isRecalculating ? null : () => provider.recalculatePriorities(),
           ),
         ],
       ),
       body: provider.isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF1E3A8A)))
+          ? Center(child: CircularProgressIndicator(color: context.primaryCol))
           : RefreshIndicator(
               onRefresh: () async => provider.fetchPrioritizedTickets(),
               child: SingleChildScrollView(
@@ -465,15 +469,15 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
                               onSelected: (_) => provider.setPriorityFilter(filter),
                               selectedColor: const Color(0xFF1E3A8A),
                               labelStyle: TextStyle(
-                                color: isSelected ? Colors.white : const Color(0xFF475569),
+                                color: isSelected ? Colors.white : context.textPrimary,
                                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                                 fontSize: 12,
                               ),
-                              backgroundColor: Colors.white,
+                              backgroundColor: context.surfaceBg,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
                                 side: BorderSide(
-                                  color: isSelected ? const Color(0xFF1E3A8A) : Colors.grey.shade300,
+                                  color: isSelected ? const Color(0xFF1E3A8A) : context.borderCol,
                                 ),
                               ),
                             ),
@@ -510,162 +514,151 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
                           final pColor = _getPriorityColor(item.kategoriPrioritas);
                           final pBgColor = _getPriorityBgColor(item.kategoriPrioritas);
 
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: idx == 0
-                                    ? const Color(0xFFDC2626).withValues(alpha: 0.4)
-                                    : Colors.grey.shade200,
-                                width: idx == 0 ? 1.5 : 1,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.03),
-                                  blurRadius: 6,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
+                          return HoverTapBox(
+                            color: context.surfaceBg,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: idx == 0
+                                  ? const Color(0xFFDC2626).withValues(alpha: 0.45)
+                                  : context.borderCol,
+                              width: idx == 0 ? 1.5 : 1,
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Baris Header: Rank & Badge Skor
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                            decoration: BoxDecoration(
-                                              color: idx == 0
-                                                  ? const Color(0xFFDC2626)
-                                                  : (idx < 3 ? const Color(0xFFD97706) : const Color(0xFF64748B)),
-                                              borderRadius: BorderRadius.circular(6),
-                                            ),
-                                            child: Text(
-                                              '#${item.rank}',
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11,
-                                              ),
-                                            ),
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Baris Header: Rank & Badge Skor
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                          decoration: BoxDecoration(
+                                            color: idx == 0
+                                                ? const Color(0xFFDC2626)
+                                                : (idx < 3 ? const Color(0xFFD97706) : const Color(0xFF64748B)),
+                                            borderRadius: BorderRadius.circular(6),
                                           ),
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            item.nomorTiket,
+                                          child: Text(
+                                            '#${item.rank}',
                                             style: const TextStyle(
+                                              color: Colors.white,
                                               fontWeight: FontWeight.bold,
-                                              fontSize: 13,
-                                              color: Color(0xFF1E3A8A),
+                                              fontSize: 11,
                                             ),
                                           ),
-                                          const SizedBox(width: 6),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          item.nomorTiket,
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 13,
+                                            color: context.primaryCol,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          '· ${item.status}',
+                                          style: TextStyle(fontSize: 12, color: context.textSecondary),
+                                        ),
+                                      ],
+                                    ),
+
+                                    // Skor Urgensi Badge
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: pBgColor,
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(color: pColor.withValues(alpha: 0.3)),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.bolt, size: 14, color: pColor),
+                                          const SizedBox(width: 2),
                                           Text(
-                                            '· ${item.status}',
-                                            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                                            '${item.skorUrgensi} Pts',
+                                            style: TextStyle(
+                                              color: pColor,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12,
+                                            ),
                                           ),
                                         ],
                                       ),
-
-                                      // Skor Urgensi Badge
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                        decoration: BoxDecoration(
-                                          color: pBgColor,
-                                          borderRadius: BorderRadius.circular(16),
-                                          border: Border.all(color: pColor.withValues(alpha: 0.3)),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Icon(Icons.bolt, size: 14, color: pColor),
-                                            const SizedBox(width: 2),
-                                            Text(
-                                              '${item.skorUrgensi} Pts',
-                                              style: TextStyle(
-                                                color: pColor,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-
-                                  // Judul & Lokasi
-                                  Text(
-                                    '${item.kategori} rusak – ${item.lokasi}',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                      color: Color(0xFF0F172A),
                                     ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'Pelapor: ${item.namaPelapor ?? "Pelapor"} · Kondisi: ${item.tingkatKeparahan}',
-                                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                                  ),
-                                  const SizedBox(height: 12),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
 
-                                  // Mini Bar Breakdown
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFF8FAFC),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        _buildMiniMetric('Keparahan (40%)', '+${item.breakdown.keparahanSubskor.toStringAsFixed(0)}'),
-                                        _buildMiniMetric('Frekuensi (30%)', '+${item.breakdown.frekuensiSubskor.toStringAsFixed(0)}'),
-                                        _buildMiniMetric('Dampak (30%)', '+${item.breakdown.dampakSubskor.toStringAsFixed(0)}'),
-                                      ],
-                                    ),
+                                // Judul & Lokasi
+                                Text(
+                                  '${item.kategori} rusak – ${item.lokasi}',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                    color: context.textPrimary,
                                   ),
-                                  const SizedBox(height: 14),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  'Pelapor: ${item.namaPelapor ?? "Pelapor"} · Kondisi: ${item.tingkatKeparahan}',
+                                  style: TextStyle(fontSize: 12, color: context.textSecondary),
+                                ),
+                                const SizedBox(height: 12),
 
-                                  // Tombol Aksi
-                                  Row(
+                                // Mini Bar Breakdown
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: context.subtleBg,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(
-                                        child: OutlinedButton(
-                                          onPressed: () => _showScoreDetailSheet(context, item),
-                                          style: OutlinedButton.styleFrom(
-                                            foregroundColor: const Color(0xFF1E3A8A),
-                                            side: const BorderSide(color: Color(0xFFCBD5E1)),
-                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                            padding: const EdgeInsets.symmetric(vertical: 10),
-                                          ),
-                                          child: const Text('Rincian Skor', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: ElevatedButton(
-                                          onPressed: () => _openReportDetail(context, item),
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: const Color(0xFF1E3A8A),
-                                            foregroundColor: Colors.white,
-                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                            padding: const EdgeInsets.symmetric(vertical: 10),
-                                          ),
-                                          child: const Text('Tindak Lanjuti', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                                        ),
-                                      ),
+                                      _buildMiniMetric(context, 'Keparahan (40%)', '+${item.breakdown.keparahanSubskor.toStringAsFixed(0)}'),
+                                      _buildMiniMetric(context, 'Frekuensi (30%)', '+${item.breakdown.frekuensiSubskor.toStringAsFixed(0)}'),
+                                      _buildMiniMetric(context, 'Dampak (30%)', '+${item.breakdown.dampakSubskor.toStringAsFixed(0)}'),
                                     ],
                                   ),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(height: 14),
+
+                                // Tombol Aksi
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: OutlinedButton(
+                                        onPressed: () => _showScoreDetailSheet(context, item),
+                                        style: OutlinedButton.styleFrom(
+                                          foregroundColor: context.primaryCol,
+                                          side: BorderSide(color: context.borderCol),
+                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                          padding: const EdgeInsets.symmetric(vertical: 10),
+                                        ),
+                                        child: const Text('Rincian Skor', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: ElevatedButton(
+                                        onPressed: () => _openReportDetail(context, item),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: const Color(0xFF1E3A8A),
+                                          foregroundColor: Colors.white,
+                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                          padding: const EdgeInsets.symmetric(vertical: 10),
+                                        ),
+                                        child: const Text('Tindak Lanjuti', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           );
                         },
@@ -707,17 +700,17 @@ class _AdminPriorityScreenState extends State<AdminPriorityScreen> {
     );
   }
 
-  static Widget _buildMiniMetric(String label, String value) {
+  static Widget _buildMiniMetric(BuildContext context, String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 10.5, color: Color(0xFF64748B)),
+          style: TextStyle(fontSize: 10.5, color: context.textSecondary),
         ),
         Text(
           value,
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF0F172A)),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: context.textPrimary),
         ),
       ],
     );
