@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../providers/settings_provider.dart';
 import 'home_screen.dart';
 import '../tracking/my_reports_screen.dart';
 import '../profile/profile_screen.dart';
@@ -6,7 +8,7 @@ import '../profile/profile_screen.dart';
 class MainNavigationShell extends StatefulWidget {
   final int initialIndex;
 
-  const MainNavigationShell({Key? key, this.initialIndex = 0}) : super(key: key);
+  const MainNavigationShell({super.key, this.initialIndex = 0});
 
   @override
   State<MainNavigationShell> createState() => _MainNavigationShellState();
@@ -29,6 +31,10 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<SettingsProvider>();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final barBg = isDark ? const Color(0xFF1E293B) : Colors.white;
+
     return Scaffold(
       body: IndexedStack(
         index: _currentIndex,
@@ -36,13 +42,15 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Colors.grey.shade200)),
+          color: barBg,
+          border: Border(
+            top: BorderSide(color: isDark ? const Color(0xFF334155) : Colors.grey.shade200),
+          ),
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
-          backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xFF1E3A8A),
+          backgroundColor: barBg,
+          selectedItemColor: Theme.of(context).colorScheme.primary,
           unselectedItemColor: const Color(0xFF94A3B8),
           selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
           unselectedLabelStyle: const TextStyle(fontSize: 12),
@@ -52,21 +60,21 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               _currentIndex = index;
             });
           },
-          items: const [
+          items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
-              activeIcon: Icon(Icons.home_rounded),
-              label: 'Home',
+              icon: const Icon(Icons.home_outlined),
+              activeIcon: const Icon(Icons.home_rounded),
+              label: settings.tr('Home', 'Home'),
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.assignment_outlined),
-              activeIcon: Icon(Icons.assignment_rounded),
-              label: 'Laporan',
+              icon: const Icon(Icons.assignment_outlined),
+              activeIcon: const Icon(Icons.assignment_rounded),
+              label: settings.tr('Laporan', 'Reports'),
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline),
-              activeIcon: Icon(Icons.person_rounded),
-              label: 'Profil',
+              icon: const Icon(Icons.person_outline),
+              activeIcon: const Icon(Icons.person_rounded),
+              label: settings.tr('Profil', 'Profile'),
             ),
           ],
         ),

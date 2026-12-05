@@ -73,6 +73,50 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  Future<bool> updateProfile({
+    required String nama,
+    required String telepon,
+    List<int>? avatarBytes,
+    String? avatarFilename,
+  }) async {
+    if (_token == null) {
+      _errorMessage = 'Sesi login tidak ditemukan. Silakan login kembali.';
+      notifyListeners();
+      return false;
+    }
+
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      UserModel updatedUser;
+      if (avatarBytes != null && avatarBytes.isNotEmpty) {
+        updatedUser = await _authService.uploadProfileAvatar(
+          token: _token!,
+          bytes: avatarBytes,
+          filename: avatarFilename ?? 'avatar.jpg',
+        );
+        _user = updatedUser;
+      }
+
+      updatedUser = await _authService.updateProfile(
+        token: _token!,
+        nama: nama,
+        telepon: telepon,
+      );
+      _user = updatedUser;
+      _isLoading = false;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _isLoading = false;
+      _errorMessage = e.toString().replaceAll('Exception: ', '');
+      notifyListeners();
+      return false;
+    }
+  }
+
   void logout() {
     _user = null;
     _token = null;

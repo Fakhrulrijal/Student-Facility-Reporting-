@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/report_provider.dart';
+import '../../widgets/user_avatar.dart';
 import '../auth/login_screen.dart';
 import '../report/create_report_screen.dart';
 import '../tracking/my_reports_screen.dart';
@@ -24,9 +25,9 @@ class HomeScreen extends StatelessWidget {
         elevation: 0,
         title: Row(
           children: [
-            CircleAvatar(
-              backgroundColor: const Color(0xFF1E3A8A).withOpacity(0.1),
-              child: const Icon(Icons.person, color: Color(0xFF1E3A8A)),
+            UserAvatar(
+              fotoProfil: auth.user?.fotoProfil ?? '',
+              radius: 20,
             ),
             const SizedBox(width: 12),
             Column(

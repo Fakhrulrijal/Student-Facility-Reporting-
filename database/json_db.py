@@ -212,6 +212,72 @@ class JsonDatabase:
             data["DETAIL_AKUN"].append(detail_dict)
         self.save_data(data)
 
+    def find_user_detail(self, id_user: str) -> Optional[Dict[str, Any]]:
+        for detail in self.load_data().get("DETAIL_AKUN", []):
+            if detail.get("id_user") == id_user:
+                return detail
+        return None
+
+    def get_enriched_user(self, user: Dict[str, Any]) -> Dict[str, Any]:
+        detail = self.find_user_detail(user.get("id_user", "")) or {}
+        enriched = dict(user)
+        enriched["telepon"] = detail.get("telepon", "") or ""
+        enriched["foto_profil"] = detail.get("foto_profil", "") or ""
+        enriched["fakultas"] = detail.get("fakultas", "") or ""
+        enriched["prodi"] = detail.get("prodi", "") or ""
+        return enriched
+
+    def update_user_profile(
+        self,
+        id_user: str,
+        nama: Optional[str] = None,
+        telepon: Optional[str] = None,
+        foto_profil: Optional[str] = None
+    ) -> Optional[Dict[str, Any]]:
+        data = self.load_data()
+        target_user = None
+        for u in data.get("PENGGUNA", []):
+            if u.get("id_user") == id_user:
+                if nama is not None and nama.strip():
+                    u["nama"] = nama.strip()
+                target_user = u
+                break
+
+        if not target_user:
+            return None
+
+        target_detail = None
+        for d in data.get("DETAIL_AKUN", []):
+            if d.get("id_user") == id_user:
+                target_detail = d
+                break
+
+        if target_detail is None:
+            target_detail = {
+                "id_detail": f"DET-{uuid.uuid4().hex[:8].upper()}",
+                "id_user": id_user,
+                "fakultas": "Fakultas Teknik & Ilmu Komputer",
+                "prodi": "Teknik Informatika",
+                "telepon": "",
+                "foto_profil": "",
+                "status_aktif": True,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            data.setdefault("DETAIL_AKUN", []).append(target_detail)
+
+        if telepon is not None:
+            target_detail["telepon"] = telepon.strip()
+        if foto_profil is not None:
+            target_detail["foto_profil"] = foto_profil.strip()
+
+        self.save_data(data)
+        enriched = dict(target_user)
+        enriched["telepon"] = target_detail.get("telepon", "") or ""
+        enriched["foto_profil"] = target_detail.get("foto_profil", "") or ""
+        enriched["fakultas"] = target_detail.get("fakultas", "") or ""
+        enriched["prodi"] = target_detail.get("prodi", "") or ""
+        return enriched
+
     # Helper Fasilitas
     def get_facilities(self) -> List[Dict[str, Any]]:
         return self.load_data().get("FASILITAS", [])

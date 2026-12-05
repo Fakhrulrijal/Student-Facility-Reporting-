@@ -1,10 +1,36 @@
 from datetime import datetime, timezone
+import shutil
 import uuid
-from fastapi import APIRouter, HTTPException, status, Depends
+from pathlib import Path
+from fastapi import APIRouter, HTTPException, status, Depends, UploadFile, File
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from api.schemas.auth import UserRegisterRequest, UserLoginRequest, TokenResponse, UserResponse
+from api.schemas.auth import (
+    UserRegisterRequest,
+    UserLoginRequest,
+    TokenResponse,
+    UserResponse,
+    UserProfileUpdateRequest,
+)
 from database.json_db import db
+from backend.core.config import UPLOAD_DIR
 from backend.core.security import get_password_hash, verify_password, create_access_token, decode_access_token
+
+
+def _to_user_response(user: dict) -> UserResponse:
+    """Bangun UserResponse lengkap dengan detail akun (telepon, foto_profil, fakultas, prodi)."""
+    enriched = db.get_enriched_user(user)
+    return UserResponse(
+        id_user=enriched["id_user"],
+        nama=enriched["nama"],
+        email=enriched["email"],
+        role=enriched["role"],
+        nomor_induk=enriched["nomor_induk"],
+        created_at=enriched.get("created_at", datetime.now(timezone.utc).isoformat()),
+        telepon="" if enriched.get("telepon") == "-" else enriched.get("telepon", ""),
+        foto_profil=enriched.get("foto_profil", ""),
+        fakultas=enriched.get("fakultas", ""),
+        prodi=enriched.get("prodi", ""),
+    )
 
 router = APIRouter(prefix="/api/v1/auth", tags=["Autentikasi & Akun"])
 security = HTTPBearer(auto_error=False)
@@ -85,14 +111,7 @@ def register_user(payload: UserRegisterRequest):
     return TokenResponse(
         access_token=token,
         token_type="bearer",
-        user=UserResponse(
-            id_user=new_id_user,
-            nama=payload.nama,
-            email=user_data["email"],
-            role=payload.role.value,
-            nomor_induk=payload.nomor_induk,
-            created_at=now_iso
-        )
+        user=_to_user_response(user_data),
     )
 
 @router.post("/login", response_model=TokenResponse)
@@ -121,23 +140,53 @@ def login_user(payload: UserLoginRequest):
     return TokenResponse(
         access_token=token,
         token_type="bearer",
-        user=UserResponse(
-            id_user=user["id_user"],
-            nama=user["nama"],
-            email=user["email"],
-            role=user["role"],
-            nomor_induk=user["nomor_induk"],
-            created_at=user.get("created_at", datetime.now(timezone.utc).isoformat())
-        )
+        user=_to_user_response(user),
     )
 
 @router.get("/me", response_model=UserResponse)
 def get_my_profile(current_user: dict = Depends(get_current_user)):
-    return UserResponse(
+    return _to_user_response(current_user)
+
+@router.put("/profile", response_model=UserResponse)
+def update_my_profile(
+    payload: UserProfileUpdateRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    updated = db.update_user_profile(
         id_user=current_user["id_user"],
-        nama=current_user["nama"],
-        email=current_user["email"],
-        role=current_user["role"],
-        nomor_induk=current_user["nomor_induk"],
-        created_at=current_user.get("created_at", "")
+        nama=payload.nama,
+        telepon=payload.telepon,
+        foto_profil=payload.foto_profil,
     )
+    if not updated:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Akun pengguna tidak ditemukan."
+        )
+    return _to_user_response(updated)
+
+@router.post("/profile/avatar", response_model=UserResponse)
+async def upload_profile_avatar(
+    foto: UploadFile = File(..., description="Foto profil pengguna"),
+    current_user: dict = Depends(get_current_user),
+):
+    file_ext = Path(foto.filename).suffix.lower() if foto.filename else ".jpg"
+    if file_ext not in {".jpg", ".jpeg", ".png", ".webp"}:
+        file_ext = ".jpg"
+
+    unique_filename = f"avatar_{current_user['id_user']}_{uuid.uuid4().hex[:8]}{file_ext}"
+    file_path = UPLOAD_DIR / unique_filename
+
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(foto.file, buffer)
+
+    updated = db.update_user_profile(
+        id_user=current_user["id_user"],
+        foto_profil=f"/uploads/{unique_filename}",
+    )
+    if not updated:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Akun pengguna tidak ditemukan."
+        )
+    return _to_user_response(updated)

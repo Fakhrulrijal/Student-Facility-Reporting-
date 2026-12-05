@@ -5,6 +5,10 @@ class UserModel {
   final String role;
   final String nomorInduk;
   final String? createdAt;
+  final String telepon;
+  final String fotoProfil;
+  final String fakultas;
+  final String prodi;
 
   UserModel({
     required this.idUser,
@@ -13,6 +17,10 @@ class UserModel {
     required this.role,
     required this.nomorInduk,
     this.createdAt,
+    this.telepon = '',
+    this.fotoProfil = '',
+    this.fakultas = '',
+    this.prodi = '',
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -23,6 +31,10 @@ class UserModel {
       role: json['role'] ?? 'Mahasiswa',
       nomorInduk: json['nomor_induk'] ?? '',
       createdAt: json['created_at'],
+      telepon: json['telepon'] ?? '',
+      fotoProfil: json['foto_profil'] ?? '',
+      fakultas: json['fakultas'] ?? '',
+      prodi: json['prodi'] ?? '',
     );
   }
 
@@ -34,6 +46,35 @@ class UserModel {
       'role': role,
       'nomor_induk': nomorInduk,
       'created_at': createdAt,
+      'telepon': telepon,
+      'foto_profil': fotoProfil,
+      'fakultas': fakultas,
+      'prodi': prodi,
     };
+  }
+
+  UserModel copyWith({
+    String? nama,
+    String? email,
+    String? role,
+    String? nomorInduk,
+    String? createdAt,
+    String? telepon,
+    String? fotoProfil,
+    String? fakultas,
+    String? prodi,
+  }) {
+    return UserModel(
+      idUser: idUser,
+      nama: nama ?? this.nama,
+      email: email ?? this.email,
+      role: role ?? this.role,
+      nomorInduk: nomorInduk ?? this.nomorInduk,
+      createdAt: createdAt ?? this.createdAt,
+      telepon: telepon ?? this.telepon,
+      fotoProfil: fotoProfil ?? this.fotoProfil,
+      fakultas: fakultas ?? this.fakultas,
+      prodi: prodi ?? this.prodi,
+    );
   }
 }

@@ -123,6 +123,28 @@ def run_tests():
     assert res_me.json()["nomor_induk"] == nim_new
     print("✅ Akses Protected Route (/api/v1/auth/me) via JWT: OK")
 
+    # 2.10 Update Profil Pengguna (Nama & Nomor WhatsApp/Telepon)
+    res_upd = client.put(
+        "/api/v1/auth/profile",
+        json={"nama": "Mahasiswa Test Edited", "telepon": "081234567899"},
+        headers={"Authorization": f"Bearer {token}"}
+    )
+    assert res_upd.status_code == 200, f"Profile update failed: {res_upd.text}"
+    assert res_upd.json()["nama"] == "Mahasiswa Test Edited"
+    assert res_upd.json()["telepon"] == "081234567899"
+    print("✅ Update Profil Pengguna (PUT /api/v1/auth/profile): OK")
+
+    # 2.11 Upload Foto Profil Pengguna
+    avatar_img = b"\xFF\xD8\xFF\xE0\x00\x10JFIF\x00\x01\x01\x01\x00H\x00H\x00\x00\xFF\xDB\x00C\x00"
+    res_avatar = client.post(
+        "/api/v1/auth/profile/avatar",
+        files={"foto": ("avatar.jpg", avatar_img, "image/jpeg")},
+        headers={"Authorization": f"Bearer {token}"}
+    )
+    assert res_avatar.status_code == 200, f"Avatar upload failed: {res_avatar.text}"
+    assert "/uploads/avatar_" in res_avatar.json()["foto_profil"]
+    print("✅ Upload Foto Profil Pengguna (POST /api/v1/auth/profile/avatar): OK")
+
     # 3. MOD-02: Pelaporan Kerusakan & QR Scanner
     print("\n--- TEST MOD-02: Pelaporan Kerusakan & QR Scanner ---")
 
