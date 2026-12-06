@@ -12,6 +12,8 @@ class CustomTextField extends StatelessWidget {
   final Widget? prefixIcon;
   final int maxLines;
   final ValueChanged<String>? onChanged;
+  final double borderRadius;
+  final Color? customFillColor;
 
   const CustomTextField({
     Key? key,
@@ -25,6 +27,8 @@ class CustomTextField extends StatelessWidget {
     this.prefixIcon,
     this.maxLines = 1,
     this.onChanged,
+    this.borderRadius = 10,
+    this.customFillColor,
   }) : super(key: key);
 
   @override
@@ -57,22 +61,22 @@ class CustomTextField extends StatelessWidget {
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: hasError ? errorFill : context.inputBg,
+            fillColor: hasError ? errorFill : (customFillColor ?? context.inputBg),
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(borderRadius),
               borderSide: BorderSide(
                 color: hasError ? Colors.red.shade400 : context.borderCol,
               ),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(borderRadius),
               borderSide: BorderSide(
                 color: hasError ? Colors.red.shade400 : context.borderCol,
               ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(borderRadius),
               borderSide: BorderSide(
                 color: hasError ? Colors.red.shade600 : context.primaryCol,
                 width: 1.5,

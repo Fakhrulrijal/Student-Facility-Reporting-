@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiService {
   // IP Laptop server di jaringan Wi-Fi lokal saat ini
-  static String customHost = '192.168.1.7';
+  static String customHost = '192.168.1.90';
 
   // Inisialisasi membaca IP yang tersimpan dari memori HP
   static Future<void> init() async {
