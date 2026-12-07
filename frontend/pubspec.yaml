@@ -26,3 +26,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/unisda_bg.jpg
+    - assets/images/unisda_side.jpg
+    - assets/images/unisda_logo.jpg
