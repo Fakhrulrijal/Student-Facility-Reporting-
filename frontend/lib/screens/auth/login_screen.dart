@@ -18,7 +18,6 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   static const Color _unisdaGreen = Color(0xFF0E5E52);
-  static const Color _unisdaGold = Color(0xFFF5B700);
 
   final TextEditingController _nimController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -574,121 +573,54 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildYellowSeamBadge() {
-    return Container(
-      width: 46,
-      height: 46,
-      decoration: BoxDecoration(
-        color: _unisdaGold,
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.22),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: const Icon(
-        Icons.play_arrow_rounded,
-        color: Colors.white,
-        size: 28,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
-    final isDark = context.isDark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0B1120) : const Color(0xFFE8F1EF),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isWide = constraints.maxWidth >= 780;
+      backgroundColor: context.surfaceBg,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth >= 780;
 
-            if (isWide) {
-              // Tampilan Split Screen Desktop / Tablet persis Foto 1
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1180, maxHeight: 740),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: context.surfaceBg,
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(color: _unisdaGreen, width: 2),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.14),
-                            blurRadius: 28,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: Stack(
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: 5,
-                                  child: _buildLeftFormPanel(context, auth, isWide: true),
-                                ),
-                                Expanded(
-                                  flex: 5,
-                                  child: _buildRightImagePanel(context, isWide: true),
-                                ),
-                              ],
-                            ),
-                            // Lingkaran kuning ikonik tepat di garis pemisah tengah (seperti Foto 1)
-                            Align(
-                              alignment: Alignment.center,
-                              child: _buildYellowSeamBadge(),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+          if (isWide) {
+            // Tampilan Split Screen penuh seluruh layar laptop tanpa bingkai & tanpa ikon tengah
+            return SizedBox(
+              width: constraints.maxWidth,
+              height: constraints.maxHeight,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: _buildLeftFormPanel(context, auth, isWide: true),
                   ),
-                ),
-              );
-            }
-
-            // Tampilan Responsif HP (< 780px): Foto UNISDA di atas + Form Login di bawah
-            return Container(
-              color: context.surfaceBg,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        SizedBox(
-                          height: 190,
-                          width: double.infinity,
-                          child: _buildRightImagePanel(context, isWide: false),
-                        ),
-                        Positioned(
-                          bottom: -22,
-                          right: 24,
-                          child: _buildYellowSeamBadge(),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    _buildLeftFormPanel(context, auth, isWide: false),
-                  ],
-                ),
+                  Expanded(
+                    flex: 5,
+                    child: _buildRightImagePanel(context, isWide: true),
+                  ),
+                ],
               ),
             );
-          },
-        ),
+          }
+
+          // Tampilan Responsif HP (< 780px): Foto UNISDA di atas + Form Login di bawah
+          return SafeArea(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    height: 190,
+                    width: double.infinity,
+                    child: _buildRightImagePanel(context, isWide: false),
+                  ),
+                  _buildLeftFormPanel(context, auth, isWide: false),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

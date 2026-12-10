@@ -31,7 +31,7 @@ def run_tests():
     res = client.post("/api/v1/auth/register", json={
         "nama": "Budi Santoso",
         "nomor_induk": "1234", # invalid
-        "email": "budi@kampus.ac.id",
+        "email": "@unisda.ac.id",
         "password": "password123",
         "role": "Mahasiswa"
     })
