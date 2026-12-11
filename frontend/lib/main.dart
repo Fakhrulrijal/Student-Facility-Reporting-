@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/auth_provider.dart';
@@ -102,7 +103,42 @@ ThemeData _buildAppTheme({required Brightness brightness}) {
       labelStyle: TextStyle(color: isDark ? Colors.white : const Color(0xFF0F172A)),
     ),
     dividerColor: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+        TargetPlatform.iOS: FadeUpwardsPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
+        TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
+        TargetPlatform.macOS: FadeUpwardsPageTransitionsBuilder(),
+      },
+    ),
   );
+}
+
+class _AppScrollBehavior extends MaterialScrollBehavior {
+  const _AppScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => const {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+      };
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    // Hindari shader overscroll stretch Material 3 yang berat di browser HP
+    return child;
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
+  }
 }
 
 class StudentFacilityReportingApp extends StatelessWidget {
@@ -127,6 +163,7 @@ class StudentFacilityReportingApp extends StatelessWidget {
         builder: (context, settings, _) => MaterialApp(
           title: 'Student Facility Reporting',
           debugShowCheckedModeBanner: false,
+          scrollBehavior: const _AppScrollBehavior(),
           themeMode: settings.themeMode,
           theme: _buildAppTheme(brightness: Brightness.light),
           darkTheme: _buildAppTheme(brightness: Brightness.dark),

@@ -63,10 +63,13 @@ class _HoverTapBoxState extends State<HoverTapBox> {
 
     return MouseRegion(
       cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 140),
+      onEnter: (_) {
+        if (!_hovered) setState(() => _hovered = true);
+      },
+      onExit: (_) {
+        if (_hovered) setState(() => _hovered = false);
+      },
+      child: Container(
         decoration: BoxDecoration(
           color: widget.gradient == null ? (widget.color ?? context.surfaceBg) : null,
           gradient: widget.gradient,
